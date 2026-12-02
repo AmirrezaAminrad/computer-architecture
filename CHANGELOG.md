@@ -5,6 +5,12 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-02
+
+### Fixed
+- Logic Sim v0.6.1: each workbench example's "Learn this in ArchLab" link now opens the module that teaches it (several pointed at the wrong one).
+- `CONTRIBUTING.md` clones with `--recurse-submodules` and explains how to change the workbench submodule; the Persian README describes the Logic Sim workbench like the English one.
+
 ## [0.6.0] - 2026-12-02
 
 ### Added

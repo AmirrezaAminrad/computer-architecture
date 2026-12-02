@@ -5,8 +5,8 @@ Thanks for helping improve ArchLab and cpu-cache-lab!
 ## Setup
 
 ```bash
-git clone https://github.com/AmirrezaAminrad/computer-architecture.git
-cd computer-architecture
+git clone --recurse-submodules https://github.com/AmirrezaAminrad/computer-architecture.git
+cd computer-architecture   # cloned without the flag? run: git submodule update --init
 npm --prefix webapp ci
 npm run dev            # http://localhost:5180
 ```
@@ -30,6 +30,7 @@ cd cpu-cache-lab && make PORTABLE=1 test    # C++ self-tests + simulator tests (
   `cpu-cache-lab/results/`. Regenerate the webapp data with `npm run lab:data`.
 - Match the surrounding code style (`.editorconfig`; TypeScript strict, no unused locals).
 - Keep modules self-contained; shared UI lives in `webapp/src/components/`.
+- **The Logic Sim workbench** (`Logic Sim/`) is a git submodule: commit and push workbench changes in [logic-design-sim](https://github.com/AmirrezaAminrad/logic-design-sim) first, then commit the new submodule pointer here. Its `t()` strings are translated in `webapp/src/lib/strings/fa-sim.tsx`, and `src/lib/mano.ts` there is shared with ArchLab's Mano machine, so keep it import-free.
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:` …).
 - Don't commit large binaries or copyrighted material (PDFs, books, slide decks).
 
