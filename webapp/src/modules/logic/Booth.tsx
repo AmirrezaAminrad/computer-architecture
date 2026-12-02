@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Button, Callout, Panel, Stat, Tag, bin } from "../../components/ui";
+import { Button, Callout, Panel, Segmented, Stat, Tag, bin } from "../../components/ui";
+import { ShiftAdd } from "./ShiftAdd";
 import { useLang } from "../../lib/i18n";
 import { cn } from "../../utils/cn";
 
@@ -63,7 +64,7 @@ const PRESETS = [
   { b: 15, q: 15 },
 ];
 
-function RegBox({ label, bits, color, flash, note }: { label: string; bits: string; color: string; flash?: boolean; note?: ReactNode }) {
+export function RegBox({ label, bits, color, flash, note }: { label: string; bits: string; color: string; flash?: boolean; note?: ReactNode }) {
   return (
     <div className={cn("rounded-xl border px-3 py-2.5 transition-all duration-300", flash ? "shadow-[0_0_16px_rgba(251,191,36,0.25)]" : "")} style={{ borderColor: flash ? color : "#223052", background: flash ? color + "14" : "rgba(13,20,39,.5)" }}>
       <div className="flex items-baseline justify-between">
@@ -79,7 +80,7 @@ function RegBox({ label, bits, color, flash, note }: { label: string; bits: stri
   );
 }
 
-export function Booth() {
+function BoothPanel() {
   const { t } = useLang();
   const [b, setB] = useState(7);
   const [q, setQ] = useState(-3);
@@ -172,7 +173,7 @@ export function Booth() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <div className="space-y-3">
           <div className="grid grid-cols-3 gap-3">
             <RegBox label="A" bits={bin(state.A & 0x1ff, 9)} color="#22d3ee" flash={cur?.kind === "add"} note={`${state.A}`} />
@@ -269,5 +270,24 @@ export function Booth() {
         {t("examines two multiplier bits at a time and halves the cycles. This is exactly the circuit inside the ALU the CPU module executes.")}
       </Callout>
     </Panel>
+  );
+}
+
+export function Booth() {
+  const { t } = useLang();
+  const [tab, setTab] = useState<"sa" | "booth">("sa");
+  return (
+    <div className="space-y-5">
+      <Segmented
+        value={tab}
+        onChange={setTab}
+        color="#22d3ee"
+        options={[
+          { value: "sa", label: t("Shift-and-add (unsigned)") },
+          { value: "booth", label: t("Booth (signed)") },
+        ]}
+      />
+      {tab === "sa" ? <ShiftAdd /> : <BoothPanel />}
+    </div>
   );
 }

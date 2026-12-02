@@ -50,12 +50,14 @@ export const FA_MISC: Record<string, ReactNode> = {
   "bigger, slower, cheaper per byte ↓": "بزرگ‌تر، کندتر، ارزان‌تر به‌ازای هر بایت ↓",
 
   /* ── Overview.tsx · four questions ──────────────────────── */
-  "Five questions, five modules": "پنج پرسش، پنج ماژول",
+  "Seven questions, seven modules": "هفت پرسش، هفت ماژول",
+  "Everything above, on a workbench: wire gates, flip-flops and buses yourself, watch the signals propagate, and grow it into a toy CPU that runs assembly.":
+    "همهٔ این‌ها روی یک میز کار: گیت‌ها، فلیپ‌فلاپ‌ها و باس‌ها را خودتان سیم‌کشی کنید، انتشار سیگنال‌ها را ببینید و آن را تا یک CPU اسباب‌بازی که اسمبلی اجرا می‌کند بزرگ کنید.",
   "Boolean algebra and Karnaugh maps shrink a pile of gates to the minimum that does the job; flip-flops add memory. Registers, shifters, counters and the RAM chips everything talks to are built here.":
     "جبر بول و جدول کارنو، توده‌ای گیت را به کمینهٔ لازم برای انجام کار کوچک می‌کنند؛ فلیپ‌فلاپ‌ها حافظه می‌افزایند. رجیسترها، شیفت‌دهنده‌ها، شمارنده‌ها و تراشه‌های RAM که همه‌چیز با آن‌ها حرف می‌زند، این‌جا ساخته می‌شوند.",
   "Explore": "کاوش",
-  "Prefer to watch? The Motion Reels (06) animate the processor's history, the five modules above, and the Antikythera mechanism.":
-    "ترجیح می‌دهید تماشا کنید؟ نماهای متحرک (۰۶) تاریخ پردازنده، پنج ماژول بالا و سازوکار آنتی‌کیترا را به حرکت درمی‌آورند.",
+  "Prefer to watch? The Motion Reels (07) animate the processor's history, the five modules above, and the Antikythera mechanism.":
+    "ترجیح می‌دهید تماشا کنید؟ نماهای متحرک (۰۷) تاریخ پردازنده، پنج ماژول بالا و سازوکار آنتی‌کیترا را به حرکت درمی‌آورند.",
   "Live canvas reels, drawn by code in this repo · ": "نماهای زنده روی بوم، کشیده‌شده با کد همین مخزن · ",
   "Watch →": "تماشا →",
 
@@ -285,8 +287,8 @@ export const FA_MISC: Record<string, ReactNode> = {
   "Ideal speedup over single-cycle = {a} / 200 = {b}×, not 5× — imbalance costs a stage's worth.":
     "افزایش سرعت ایده‌آل نسبت به تک‌سیکلی = {a} / ۲۰۰ = {b}×، نه ۵× — نابرابری، به‌اندازهٔ یک مرحله هزینه دارد.",
   "Beyond the 5-stage pipe": "فراتر از خط لولهٔ ۵ مرحله‌ای",
-  "Deeper pipelines raise the clock but make hazards costlier. Superscalar cores issue several instructions per cycle; out-of-order cores reorder independent ones to hide stalls; branch predictors guess outcomes far more cleverly than “not taken”. All of them are this same idea — keep every piece of hardware busy — pushed further, and all of them lean on the cache hierarchy from Module 03 to keep the front of the pipe fed.":
-    "خط لوله‌های عمیق‌تر کلاک را بالا می‌برند اما مخاطره‌ها را پرهزینه‌تر می‌کنند. هسته‌های ابراسکالر در هر سیکل چند دستور صادر می‌کنند؛ هسته‌های خارج از ترتیب، دستورهای مستقل را برای پنهان‌کردن توقف‌ها بازآرایی می‌کنند؛ پیش‌بینی‌کننده‌های انشعاب خیلی هوشمندانه‌تر از «انشعاب نمی‌گیرد» حدس می‌زنند. همه‌شان همین یک ایده‌اند — هر قطعه سخت‌افزار را مشغول نگه دار — که جلوتر رفته است، و همه‌شان برای آن‌که جلوی خط لوله تغذیه شود به سلسله‌مراتب کش ماژول ۰۳ تکیه می‌کنند.",
+  "Deeper pipelines raise the clock but make hazards costlier. Superscalar cores issue several instructions per cycle; out-of-order cores reorder independent ones to hide stalls; branch predictors guess outcomes far more cleverly than “not taken”. All of them are this same idea — keep every piece of hardware busy — pushed further, and all of them lean on the cache hierarchy from Module 04 to keep the front of the pipe fed.":
+    "خط لوله‌های عمیق‌تر کلاک را بالا می‌برند اما مخاطره‌ها را پرهزینه‌تر می‌کنند. هسته‌های ابراسکالر در هر سیکل چند دستور صادر می‌کنند؛ هسته‌های خارج از ترتیب، دستورهای مستقل را برای پنهان‌کردن توقف‌ها بازآرایی می‌کنند؛ پیش‌بینی‌کننده‌های انشعاب خیلی هوشمندانه‌تر از «انشعاب نمی‌گیرد» حدس می‌زنند. همه‌شان همین یک ایده‌اند — هر قطعه سخت‌افزار را مشغول نگه دار — که جلوتر رفته است، و همه‌شان برای آن‌که جلوی خط لوله تغذیه شود به سلسله‌مراتب کش ماژول ۰۴ تکیه می‌کنند.",
 
   /* ── LivePipe.tsx ───────────────────────────────────────── */
   "bubble": "حباب",

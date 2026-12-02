@@ -1,0 +1,43 @@
+<section id="io" data-transition="fade" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۴ · برنامه‌نویسی در عمل</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;Input-Output: از Flag تا Interrupt</h2>
+<div style="display:flex;flex-direction:row;gap:32px;padding:32px 0 0">
+<div style="width:380px;background:#0F1216;border-radius:16px;padding:32px 36px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p><span style="color:#5CC4B4">/ input</span></p>
+<p><span style="color:#F0A332">CIF,</span>&#160;SKI</p>
+<p>&#160;&#160;&#160;&#160;&#160;BUN <span style="color:#F0A332">CIF</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;INP</p>
+<p>&#160;&#160;&#160;&#160;&#160;OUT</p>
+<p>&#160;&#160;&#160;&#160;&#160;STA CHR</p>
+<p>&#160;&#160;&#160;&#160;&#160;HLT</p>
+</div>
+</div>
+<div style="width:380px;background:#0F1216;border-radius:16px;padding:32px 36px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p><span style="color:#5CC4B4">/ output</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;LDA CHR</p>
+<p><span style="color:#F0A332">COF,</span>&#160;SKO</p>
+<p>&#160;&#160;&#160;&#160;&#160;BUN <span style="color:#F0A332">COF</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;OUT</p>
+<p>&#160;&#160;&#160;&#160;&#160;HLT</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;padding:0 0 0 32px">
+<h3 style="font-size:40px;font-weight:800;line-height:1.5">&#8235;Programmed I/O</h3>
+<p style="font-size:28px;line-height:1.6">&#8235;برنامه با SKI مدام Flag ورودی یعنی FGI را بررسی می‌کند. CPU در حلقه‌ی انتظار بیکار می‌چرخد، در حالی که دستگاه هزاران برابر کندتر است.</p>
+<div style="flex:1;min-height:16px"></div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#0F1216;border-radius:16px;padding:28px 32px">
+<h3 style="font-size:40px;font-weight:800;line-height:1.5;color:#F0A332">&#8235;Interrupt با ION</h3>
+<p style="font-size:28px;line-height:1.6;color:#ECE7DB">&#8235;دستگاه که آماده شد، سخت‌افزار آدرس بازگشت را در خانه‌ی 0 می‌گذارد و به خانه‌ی 1 می‌پرد. CPU در این فاصله کار مفید می‌کند.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;برنامه‌نویسی در عمل · ۲۲</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;آخرین موضوع، ارتباط با دنیای بیرون است.
+&#8235;کد چپ، ورودی: وقتی کاربر کلیدی را می‌زند پرچم FGI یک می‌شود. برنامه با SKI این پرچم را بررسی می‌کند؛ اگر آماده نباشد BUN CIF برمی‌گردد و دوباره بررسی می‌کند. وقتی آماده شد INP کاراکتر را وارد AC می‌کند، OUT آن را نمایش می‌دهد و STA ذخیره‌اش می‌کند.
+&#8235;کد کناری، خروجی: دقیقاً همین الگو با SKO و پرچم FGO.
+&#8235;به این روش Programmed I/O می‌گویند و یک مشکل بزرگ دارد: CPU در حلقه‌ی انتظار بیکار می‌چرخد، در حالی که دستگاه ورودی/خروجی هزاران برابر کندتر از CPU است.
+&#8235;راه‌حل، وقفه است. با ION هر وقت دستگاه آماده شود سخت‌افزار خودش آدرس بازگشت را در خانه‌ی صفر ذخیره می‌کند و به آدرس یک می‌پرد؛ آن‌جا روال سرویس وقفه اجرا می‌شود. CPU در این فاصله می‌تواند کار مفید دیگری انجام دهد.</aside>
+</section>

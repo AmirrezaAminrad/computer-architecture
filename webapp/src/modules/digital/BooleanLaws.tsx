@@ -98,7 +98,7 @@ export function BooleanLaws() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel
           title={t("Step-through simplifier")}
           right={
@@ -167,7 +167,7 @@ export function BooleanLaws() {
         </Panel>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <LawTable title={t("Basic postulates")} rows={BASIC} />
         <LawTable title={t("Other identities")} rows={OTHER} />
       </div>

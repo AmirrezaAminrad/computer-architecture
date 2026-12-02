@@ -1,0 +1,51 @@
+<section id="pass1" data-transition="magic" style="background:#0F1216;color:#ECE7DB;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#F0A332">&#8235;فصل ۳ · Assembler</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;Pass 1: ساخت Symbol Table</h2>
+<p style="position:absolute;left:572px;top:278px;width:150px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#A9B0B8">LC</p>
+<div id="prog" style="position:absolute;left:128px;top:320px;width:420px;padding:36px 40px;background:#171C22;border:1px solid rgba(255,255,255,0.12);border-radius:16px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;line-height:1.5;text-align:left;color:#A9B0B8">
+<p>&#160;&#160;&#160;&#160;<span style="color:#ECE7DB">ORG 0</span></p>
+<p>&#160;&#160;&#160;&#160;LDA A</p>
+<p>&#160;&#160;&#160;&#160;ADD B</p>
+<p>&#160;&#160;&#160;&#160;STA C</p>
+<p>&#160;&#160;&#160;&#160;HLT</p>
+<p><span style="color:#F0A332">A,</span>&#160;&#160;DEC 83</p>
+<p><span style="color:#F0A332">B,</span>&#160;&#160;DEC -23</p>
+<p><span style="color:#F0A332">C,</span>&#160;&#160;DEC 0</p>
+<p>&#160;&#160;&#160;&#160;<span style="color:#ECE7DB">END</span></p>
+</div>
+</div>
+<div style="position:absolute;left:572px;top:320px;width:150px;padding:36px 28px;background:#171C22;border:1px solid rgba(255,255,255,0.12);border-radius:16px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;line-height:1.5;text-align:center;color:#A9B0B8">
+<p>&#160;</p>
+<p>000</p>
+<p>001</p>
+<p>002</p>
+<p>003</p>
+<p><span style="color:#F0A332">004</span></p>
+<p><span style="color:#F0A332">005</span></p>
+<p><span style="color:#F0A332">006</span></p>
+<p>&#160;</p>
+</div>
+</div>
+<div id="symtab" data-build-in="fade 1" style="position:absolute;left:770px;top:320px;width:400px;padding:36px 40px;background:#171C22;border:2px solid #F0A332;border-radius:16px;display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:left;color:#A9B0B8">Symbol Table</p>
+<div style="display:flex;flex-direction:row;justify-content:space-between"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5;color:#F0A332">A</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5">004</p></div>
+<div style="display:flex;flex-direction:row;justify-content:space-between"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5;color:#F0A332">B</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5">005</p></div>
+<div style="display:flex;flex-direction:row;justify-content:space-between"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5;color:#F0A332">C</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.5">006</p></div>
+</div>
+<div style="position:absolute;left:1230px;top:320px;width:562px;display:flex;flex-direction:column">
+<p style="font-size:28px;line-height:1.6;padding:0 0 18px;border-bottom:1px solid rgba(255,255,255,0.12)">&#8235;<b>Label</b> دارد ← نام آن همراه با LC در جدول ثبت می‌شود</p>
+<p style="font-size:28px;line-height:1.6;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.12)">&#8235;<b>ORG</b> است ← LC مقدار جدید می‌گیرد</p>
+<p style="font-size:28px;line-height:1.6;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.12)">&#8235;<b>END</b> است ← گذر اول تمام می‌شود</p>
+<p style="font-size:28px;line-height:1.6;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.12)">&#8235;هر خط دیگر ← LC یکی زیاد می‌شود</p>
+<p style="font-size:28px;font-weight:700;line-height:1.6;padding:18px 0 0;color:#F0A332">&#8235;در این گذر هیچ کدی تولید نمی‌شود.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#A9B0B8">&#8235;Assembler · ۱۵</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;گذر اول قدم به قدم؛ همان برنامه‌ی جمع سر جایش مانده و ستون LC کنارش اضافه شده.
+&#8235;قواعد سمت راست: اگر خط Label داشته باشد، نام آن و مقدار فعلی LC در جدول ثبت می‌شود. اگر ORG باشد، LC همان مقدار را می‌گیرد. اگر END باشد گذر اول تمام است. در غیر این صورت LC یکی زیاد می‌شود.
+&#8235;روی برنامه دنبال کنیم: ORG 0 مقدار LC را صفر می‌کند. LDA و ADD و STA و HLT آدرس‌های صفر تا سه را می‌گیرند. به A که می‌رسیم LC برابر ۴ است.
+&#8235;(کلیک) پس A به 004 نگاشت می‌شود، B به 005 و C به 006. این همان Address-Symbol Table است.
+&#8235;تأکید: در این گذر هیچ کدی تولید نمی‌شود؛ فقط جدول ساخته می‌شود.</aside>
+</section>

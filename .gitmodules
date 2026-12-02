@@ -1,0 +1,3 @@
+[submodule "Logic Sim"]
+	path = Logic Sim
+	url = https://github.com/AmirrezaAminrad/logic-design-sim.git

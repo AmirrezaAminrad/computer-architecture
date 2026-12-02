@@ -32,7 +32,7 @@ function ArithmeticCircuit() {
   const inY = [42, 84, 126, 168];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("Arithmetic circuit — MUX + full adder")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={604} height={266} viewBox="0 -14 604 266" className="max-w-full">
@@ -126,7 +126,7 @@ function LogicCircuit() {
   const names = ["AND", "OR", "XOR", "NOT A"];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("Logic circuit — one stage, bit i")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={480} height={250} viewBox="0 0 480 250" className="max-w-full">
@@ -234,7 +234,7 @@ function ShiftUnit() {
   const afterBits = bin8(res).split("");
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("Shift micro-operations on an 8-bit register")}>
         <div className="space-y-3">
           <div className="font-mono text-[15px]" dir="ltr">
@@ -297,7 +297,7 @@ function ShiftUnit() {
 function OneStageAlu() {
   const { t } = useLang();
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("One stage of the ALU (slide, p.23)")}>
         <div dir="ltr">
           <svg width={520} height={300} viewBox="0 0 520 300" className="max-w-full">

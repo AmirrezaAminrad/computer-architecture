@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, Panel, Segmented, Slider, Stat, Tag, hex } from "../../components/ui";
 import { useLang } from "../../lib/i18n";
-import { geometry, simulate, splitAddress, type CacheCfg, type MissKind } from "../../lib/cache";
+import { geometry, splitAddress, type CacheCfg, type MissKind } from "../../lib/cache";
+import { simulateRW, type Policy, type Ref, type Repl } from "../../lib/cachepolicy";
 import { cn } from "../../utils/cn";
 
 const TAG_C = "#a78bfa";
@@ -18,16 +19,19 @@ const KIND_SHORT: Record<MissKind, string> = { compulsory: "cold", capacity: "ca
 
 const ADDR_BITS = 8;
 
-function parseAddresses(text: string): { addrs: number[]; bad: string[] } {
-  const addrs: number[] = [];
+// a trailing "w" marks a store: "12w", "0x10w"
+function parseAddresses(text: string): { refs: Ref[]; bad: string[] } {
+  const refs: Ref[] = [];
   const bad: string[] = [];
   for (const tok of text.split(/[\s,;]+/).filter(Boolean)) {
-    const n = /^0x[0-9a-f]+$/i.test(tok) ? parseInt(tok, 16) : /^\d+$/.test(tok) ? parseInt(tok, 10) : NaN;
+    const m = /^(0x[0-9a-f]+|\d+)(w?)$/i.exec(tok);
+    const n = m ? parseInt(m[1], m[1].toLowerCase().startsWith("0x") ? 16 : 10) : NaN;
     if (Number.isNaN(n) || n > 255) bad.push(tok);
-    else addrs.push(n);
+    else refs.push({ addr: n, write: !!m![2] });
   }
-  return { addrs: addrs.slice(0, 200), bad: bad.slice(0, 200) };
+  return { refs: refs.slice(0, 200), bad: bad.slice(0, 200) };
 }
+const W = (a: number) => `${a}w`;
 
 /* Tiny 4×4 matmul (4-byte elements), row-major: A @ 0x00, B @ 0x40, C @ 0x80.
    Mirrors the lab's matmul traces (workloads/matmul.py): ijk strides down B's
@@ -50,7 +54,7 @@ function matmulTrace(order: "ijk" | "ikj"): number[] {
   return out;
 }
 
-const PRESETS: { id: string; name: string; blurb: string; gen: (c: CacheCfg) => number[] }[] = [
+const PRESETS: { id: string; name: string; blurb: string; gen: (c: CacheCfg) => (number | string)[] }[] = [
   { id: "seq", name: "Sequential scan", blurb: "Walk bytes 0…31 in order. Each miss brings in a whole block, so the following bytes hit — spatial locality.", gen: () => Array.from({ length: 32 }, (_, i) => i) },
   { id: "loop", name: "Tight loop", blurb: "Revisit the same three blocks over and over — temporal locality. After the cold misses, everything hits.", gen: (c) => Array.from({ length: 15 }, (_, i) => (i % 3) * c.block) },
   { id: "stride", name: "Stride = block size", blurb: "Touch one byte per block: no spatial reuse at all, so every first touch misses.", gen: (c) => Array.from({ length: 16 }, (_, i) => i * c.block) },
@@ -58,6 +62,9 @@ const PRESETS: { id: string; name: string; blurb: string; gen: (c: CacheCfg) => 
   { id: "sweep", name: "Array 2× cache, twice", blurb: "Sweep an array twice as large as the cache, then sweep again. The second pass finds nothing left (capacity misses).", gen: (c) => [...Array(2)].flatMap(() => Array.from({ length: 2 * c.lines }, (_, i) => i * c.block)) },
   { id: "random", name: "Random", blurb: "No pattern, no locality: the hit rate is roughly cache size ÷ footprint.", gen: () => Array.from({ length: 24 }, () => Math.floor(Math.random() * 256)) },
   { id: "matmul-ijk", name: "Matmul ijk (naive)", blurb: "Tiny 4×4 C += A·B, arrays at 0x00/0x40/0x80. Inner loop strides down B's rows — a fresh cache line per multiply, exactly the lab's naive rung.", gen: () => matmulTrace("ijk") },
+  { id: "rmw", name: "Read-modify-write sweep", blurb: "Read each word, then write it back (x[i] += 1). Write-through sends every store to memory; write-back only copies a block back when it is evicted.", gen: () => Array.from({ length: 16 }, (_, i) => [String(i * 4), W(i * 4)]).flat() },
+  { id: "hot-store", name: "Stores to a hot block", blurb: "Write the same few bytes again and again. Write-back absorbs all of them in the cache (dirty bit); write-through pays a memory write every time.", gen: () => Array.from({ length: 16 }, (_, i) => W(i % 4)) },
+  { id: "fifo-lru", name: "FIFO vs LRU", blurb: "Fully associative (pick 4-way, 4 lines): block 0 is reused constantly. LRU keeps it; FIFO throws it out just because it arrived first.", gen: (c) => [0, 1, 2, 3, 0, 4, 0, 5, 0, 6, 0, 7, 0].map((b) => b * c.block) },
   { id: "matmul-ikj", name: "Matmul ikj (reordered)", blurb: "Same arithmetic, loops swapped: the inner loop walks B and C rows contiguously. Try running ijk vs ikj on the same cache — this gap is the measured 15× at full scale.", gen: () => matmulTrace("ikj") },
 ];
 
@@ -110,9 +117,15 @@ export function CacheSim() {
   const [speed, setSpeed] = useState(450);
   const [hitTime, setHitTime] = useState(1);
   const [penalty, setPenalty] = useState(100);
+  const [repl, setRepl] = useState<Repl>("lru");
+  const [write, setWrite] = useState<Policy["write"]>("wb");
+  const [allocate, setAllocate] = useState(true);
+  const [seed, setSeed] = useState(1);
+  const pol: Policy = useMemo(() => ({ repl, write, allocate, seed }), [repl, write, allocate, seed]);
 
-  const { addrs, bad } = useMemo(() => parseAddresses(text), [text]);
-  const sim = useMemo(() => simulate(addrs, cfg), [addrs, cfg]);
+  const { refs, bad } = useMemo(() => parseAddresses(text), [text]);
+  const addrs = useMemo(() => refs.map((r) => r.addr), [refs]);
+  const sim = useMemo(() => simulateRW(refs, cfg, pol), [refs, cfg, pol]);
   const g = geometry(cfg);
   const N = addrs.length;
   const p = Math.min(pos, N);
@@ -128,7 +141,7 @@ export function CacheSim() {
   useEffect(() => {
     setPos(0);
     setPlaying(false);
-  }, [text, cfg]);
+  }, [text, cfg, pol]);
 
   useEffect(() => {
     if (!playing) return;
@@ -153,6 +166,9 @@ export function CacheSim() {
   const missRate = p ? misses / p : 0;
   const amat = hitTime + missRate * penalty;
   const preset = PRESETS.find((x) => x.id === presetId);
+  const traffic = sim.traffic[p];
+  const writes = done.filter((a) => a.write).length;
+  const replTag = cfg.ways > 1 ? ` (${repl === "random" ? "random" : repl.toUpperCase()})` : "";
 
   const blockRange = (blockAddr: number) => `${blockAddr * block}–${blockAddr * block + block - 1}`;
 
@@ -213,6 +229,25 @@ export function CacheSim() {
               </Button>
             ))}
           </div>
+          <div className="mb-3 grid gap-3 sm:grid-cols-3">
+            <div>
+              <div className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-dim">{t("Replacement")}</div>
+              <div className="flex items-center gap-1.5">
+                <Segmented value={repl} onChange={setRepl} color="#fbbf24" options={(["lru", "fifo", "lfu", "random"] as Repl[]).map((v) => ({ value: v, label: v === "random" ? t("random") : v.toUpperCase() }))} />
+                {repl === "random" && (
+                  <Button className="!px-2 !py-1 !text-xs" title={ts("Re-roll the random choices")} onClick={() => setSeed((x) => x + 1)}>⟳</Button>
+                )}
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-dim">{t("Write hit")}</div>
+              <Segmented value={write} onChange={setWrite} color="#fbbf24" options={[{ value: "wt", label: t("write-through") }, { value: "wb", label: t("write-back") }]} />
+            </div>
+            <div>
+              <div className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-dim">{t("Write miss")}</div>
+              <Segmented value={allocate ? 1 : 0} onChange={(v) => setAllocate(v === 1)} color="#fbbf24" options={[{ value: 1, label: t("write-allocate") }, { value: 0, label: t("no-write-allocate") }]} />
+            </div>
+          </div>
           {preset && <p className="mb-2 text-xs leading-relaxed text-mute">{t(preset.blurb)}</p>}
           <textarea
             value={text}
@@ -228,7 +263,7 @@ export function CacheSim() {
           />
           <div className="mt-1 text-xs text-dim">
             {t("Byte addresses 0–255, decimal or")} <span className="font-mono">0x</span>
-            {t("hex, separated by commas/spaces.")} {tf("{n} accesses.", { n: N })}
+            {t("hex, separated by commas/spaces.")} {t("Add w for a store, e.g. 12w.")} {tf("{n} accesses.", { n: N })}
             {bad.length > 0 && <span className="ms-2 text-bad">{tf("Ignored: {list}", { list: bad.slice(0, 4).join(", ") })}</span>}
           </div>
         </div>
@@ -246,7 +281,7 @@ export function CacheSim() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         {/* cache table */}
         <Panel
           title={t("Cache contents")}
@@ -269,7 +304,7 @@ export function CacheSim() {
                   <th className="px-2 py-1 text-start font-semibold" style={{ color: IDX_C }}>{cfg.ways === 1 ? "index" : "set"}</th>
                   {Array.from({ length: cfg.ways }).map((_, w) => (
                     <th key={w} className="px-1 py-1 font-semibold" colSpan={1}>
-                      {cfg.ways > 1 ? `way ${w}` : "line"} <span className="text-dim/70">(V · tag · block)</span>
+                      {cfg.ways > 1 ? `way ${w}` : "line"} <span className="text-dim/70">({write === "wb" ? "V · D · tag · block" : "V · tag · block"})</span>
                     </th>
                   ))}
                 </tr>
@@ -294,11 +329,12 @@ export function CacheSim() {
                             {ln.valid ? (
                               <div className="flex items-center justify-center gap-2">
                                 <span className="text-good">1</span>
+                                {write === "wb" && <span className={ln.dirty ? "font-bold text-bad" : "text-dim"} title={ts("dirty bit")}>{ln.dirty ? 1 : 0}</span>}
                                 <span style={{ color: TAG_C }}>{ln.tag.toString(2).padStart(Math.max(1, g.tagBits), "0")}</span>
                                 <span className="text-mute">[{blockRange(ln.blockAddr)}]</span>
                               </div>
                             ) : (
-                              <span className="text-dim">0 · — · —</span>
+                              <span className="text-dim">{write === "wb" ? "0 · 0 · — · —" : "0 · — · —"}</span>
                             )}
                           </td>
                         );
@@ -313,12 +349,14 @@ export function CacheSim() {
             {last
               ? last.hit
                 ? tf("Address {addr} → set {set}: valid bit set and tag {tag} matches → HIT, no memory traffic.", { addr: last.addr, set: last.set, tag: last.tag })
+                : last.way < 0
+                  ? tf("Store to {addr} misses and no-write-allocate is on: the word goes straight to memory and the cache is left alone.", { addr: last.addr })
                 : last.evicted
                   ? tf("Address {addr} → set {set}: tag mismatch — block [{ev}] is evicted{lru}; block [{blk}] is fetched from memory. ({kind})", {
                       addr: last.addr,
                       set: last.set,
                       ev: blockRange(last.evicted.blockAddr),
-                      lru: cfg.ways > 1 ? " (LRU)" : "",
+                      lru: replTag,
                       blk: blockRange(last.blockAddr),
                       kind: ts(last.kind!),
                     })
@@ -329,6 +367,10 @@ export function CacheSim() {
                       kind: ts(last.kind!),
                     })
               : t("Step to feed the first address through the cache. Dashed rows show the set the next address will probe.")}
+            {last?.writeBack && <span className="ms-1 text-bad">{t("The evicted block was dirty, so it is first written back to memory.")}</span>}
+            {last?.write && last.way >= 0 && (
+              <span className="ms-1 text-mem">{write === "wt" ? t("Store: the word is written to the cache and to memory (write-through).") : t("Store: only the cache is written and the line is marked dirty (write-back).")}</span>
+            )}
           </p>
         </Panel>
 
@@ -361,6 +403,20 @@ export function CacheSim() {
             </div>
           </Panel>
 
+          <Panel title={t("Memory traffic")} right={<Tag color="#fbbf24">{tf("{n} stores", { n: writes })}</Tag>}>
+            <div className="grid grid-cols-3 gap-2">
+              <Stat label={t("blocks read")} value={traffic.fetches} />
+              <Stat label={t("words written")} value={traffic.wordWrites} color={traffic.wordWrites ? "#fb923c" : undefined} />
+              <Stat label={t("write-backs")} value={traffic.writeBacks} color={traffic.writeBacks ? "#fb7185" : undefined} />
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-dim">
+              {tf("Bytes moved to or from memory: {b}. A store sent to memory moves one byte; a block read or write-back moves {blk} bytes.", {
+                b: traffic.fetches * block + traffic.writeBacks * block + traffic.wordWrites,
+                blk: block,
+              })}
+            </p>
+          </Panel>
+
           <Panel title={t("Average memory access time")}>
             <div className="grid grid-cols-2 gap-4">
               <Slider label={t("Hit time")} value={hitTime} min={1} max={5} onChange={setHitTime} format={(v) => `${v} cyc`} color="#fbbf24" />
@@ -391,6 +447,7 @@ export function CacheSim() {
                 )}
               >
                 {a}
+                {refs[i].write && <sup className="text-mem">w</sup>}
                 <div className="text-[9px] leading-none opacity-90">{seen ? (acc.hit ? "hit" : KIND_SHORT[acc.kind!]) : "·"}</div>
               </div>
             );
@@ -401,7 +458,8 @@ export function CacheSim() {
           {(Object.keys(KIND_SHORT) as MissKind[]).map((k) => (
             <span key={k}><b style={{ color: KIND_C[k] }}>{KIND_SHORT[k]}</b> {tf("{k} miss", { k: ts(k) })}</span>
           ))}
-          <span>{t("dashed = next access")}</span>
+<span><sup className="text-mem">w</sup> {t("store")}</span>
+                    <span>{t("dashed = next access")}</span>
         </div>
       </Panel>
     </div>

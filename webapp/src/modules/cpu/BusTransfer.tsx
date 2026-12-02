@@ -96,7 +96,7 @@ export function BusTransfer() {
         {t("Between the gates of module 01 and the running programs above sits the ")}<b className="text-ink">{t("register transfer level")}</b>{t(": a handful of registers, an ALU, and ")}<b className="text-ink">{t("one shared bus")}</b>{t(". Each clock pulse, control logic selects ")}<em>{t("one")}</em>{t(" source onto the bus and pulses one destination's load input. Pick a source and a destination, then clock it.")}
       </p>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <Panel title={t("Datapath — one bus, one transfer per clock")}>
           <svg viewBox={`0 0 ${W} 235`} className="w-full" role="img" aria-label={ts("Registers connected by a common bus")} style={{ direction: "ltr" }}>
             {/* registers */}
@@ -172,8 +172,7 @@ export function BusTransfer() {
           </svg>
         </Panel>
 
-        <div className="space-y-4">
-          <Panel title={t("Compose a micro-operation")} bodyClassName="space-y-4">
+        <Panel title={t("Compose a micro-operation")} bodyClassName="space-y-4">
             <div>
               <div className="mb-1.5 text-xs font-semibold uppercase tracking-widest text-dim">{t("Source (S₂S₁S₀)")}</div>
               <Segmented
@@ -200,9 +199,12 @@ export function BusTransfer() {
                 {t("last clock:")} <span className="font-mono text-ink">{lastStmt}</span> — <Tag color="#a78bfa">{tf("{n} pulses", { n: pulse })}</Tag>
               </div>
             )}
-          </Panel>
+        </Panel>
+      </div>
 
-          <Panel title={t("Micro-program: the fetch cycle")} right={<Button className="!px-2.5 !py-1 !text-xs" onClick={reset}>{t("↺ Reset")}</Button>} bodyClassName="space-y-2">
+      {/* full width below, four timing steps in a row, so the datapath above has no empty column under it */}
+      <Panel title={t("Micro-program: the fetch cycle")} right={<Button className="!px-2.5 !py-1 !text-xs" onClick={reset}>{t("↺ Reset")}</Button>} bodyClassName="space-y-3">
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {FETCH_DEMO.map((op, i) => {
               const done = demoStep !== null && demoStep >= i;
               const isCur = demoStep === i;
@@ -223,12 +225,11 @@ export function BusTransfer() {
                   </button>
                 );
               })}
-              <p className="pt-1 text-[11px] leading-relaxed text-dim">
+            </div>
+              <p className="text-[11px] leading-relaxed text-dim">
                 {t("Click each timing step in order. Real hardware runs T₁'s memory read and T₂'s PC increment in the same clock — here every micro-operation gets its own pulse so you can watch the bus.")}
               </p>
-          </Panel>
-        </div>
-      </div>
+      </Panel>
 
       <Callout title={ts("One bus ⇒ one transfer per clock")} tone="idea">
         {t("That constraint is the whole game of datapath design: instruction timing (above, and Mano Ch. 5) is literally a table of which micro-operations happen at T₀, T₁, T₂…. More buses or dedicated paths (like the incrementer feeding PC) buy parallelism — the same trade the pipeline module makes at scale.")}

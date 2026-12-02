@@ -4,9 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { FA } from "./strings/fa";
 
 export type Lang = "en" | "fa";
@@ -36,13 +38,28 @@ function readStored(): Lang {
   return "en";
 }
 
+function applyDocLang(l: Lang) {
+  const el = document.documentElement;
+  el.lang = l;
+  el.dir = l === "fa" ? "rtl" : "ltr";
+}
+
+/** The section (or other block) the reader is looking at, and where it sits on screen. */
+function readingAnchor(): { el: Element; top: number } | null {
+  const main = document.querySelector("main");
+  if (!main) return null;
+  const r = main.getBoundingClientRect();
+  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(window.innerHeight * 0.3, 240));
+  const el = hit?.closest("section, header, main > div > *") ?? null;
+  return el ? { el, top: el.getBoundingClientRect().top } : null;
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(readStored);
+  const current = useRef(lang);
 
   useEffect(() => {
-    const el = document.documentElement;
-    el.lang = lang === "fa" ? "fa" : "en";
-    el.dir = lang === "fa" ? "rtl" : "ltr";
+    applyDocLang(lang);
     const title = "ArchLab — Interactive Computer Architecture";
     const faTitle = FA[title];
     document.title = lang === "fa" && typeof faTitle === "string" ? faTitle : title;
@@ -53,7 +70,24 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [lang]);
 
-  const setLang = useCallback((l: Lang) => setLangState(l), []);
+  // Swap language in one synchronous commit, keep the reader's place (text reflows when the direction flips),
+  // and crossfade old → new where the browser supports view transitions.
+  const setLang = useCallback((l: Lang) => {
+    if (l === current.current) return;
+    current.current = l;
+    const anchor = readingAnchor();
+    const swap = () => {
+      flushSync(() => setLangState(l));
+      applyDocLang(l);
+      if (anchor?.el.isConnected) {
+        const dy = anchor.el.getBoundingClientRect().top - anchor.top;
+        if (Math.abs(dy) > 1) window.scrollTo({ top: window.scrollY + dy, behavior: "instant" });
+      }
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduce) swap();
+    else document.startViewTransition(swap);
+  }, []);
 
   const t = useCallback(
     (key: string): ReactNode => (lang === "fa" ? (FA[key] ?? key) : key),

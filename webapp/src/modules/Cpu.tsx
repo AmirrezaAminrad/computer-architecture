@@ -22,6 +22,14 @@ import { Alu } from "./cpu/Alu";
 import { AsmControl } from "./cpu/AsmControl";
 import { BusTransfer } from "./cpu/BusTransfer";
 import { Datapath } from "./cpu/Datapath";
+import { ManoAssembler, ManoMachine, type ManoProg } from "./cpu/ManoComputer";
+import { MANO_PRESETS } from "../lib/mano";
+import { Microprogram } from "./cpu/Microprogram";
+import { GeneralRegs } from "./cpu/GeneralRegs";
+import { StackOrg } from "./cpu/StackOrg";
+import { Formats } from "./cpu/Formats";
+import { ProgramControl } from "./cpu/ProgramControl";
+import { RegWindows } from "./cpu/RegWindows";
 
 /* ───────────── machine state reducer ───────────── */
 
@@ -84,7 +92,7 @@ function StageTracker({ cpu }: { cpu: Cpu }) {
           >
             <div className="font-mono text-[10px] text-dim">{i + 1}</div>
             <div className={cn("text-xs font-bold sm:text-sm", active ? info.text : "text-mute")}>{t(info.name)}</div>
-            <div className="mt-0.5 hidden h-8 text-[10px] leading-tight text-dim sm:block">
+            <div className="mt-0.5 hidden text-[10px] leading-tight text-dim sm:block">
               {!isUsed ? t("not used by this instruction") : t(info.verb)}
             </div>
             {isNext && <div className="absolute inset-x-0 bottom-0 h-0.5 bg-ink/40" />}
@@ -158,7 +166,7 @@ function Registers({ cpu }: { cpu: Cpu }) {
         <div key={i} className="flex items-center justify-between rounded-lg border border-line bg-bg/40 px-3 py-2">
           <span className="font-mono text-sm font-bold text-mute">R{i}</span>
           <span className="font-mono text-[11px] text-dim">{bin(v, 8)} · 0x{hex(v)}</span>
-          <span key={`${v}-${cpu.cycles}`} className={cn("w-10 text-right font-mono text-lg font-bold text-ink", cpu.changed.reg === i && "pop text-emerald-400")}>{v}</span>
+          <span key={`${v}-${cpu.cycles}`} className={cn("w-10 text-end font-mono text-lg font-bold text-ink", cpu.changed.reg === i && "pop text-emerald-400")}>{v}</span>
         </div>
       ))}
     </div>
@@ -244,7 +252,7 @@ function Lab() {
       >
         <div className="overflow-x-auto"><Datapath cpu={cpu} program={asm.program} /></div>
       </Panel>
-      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="grid items-start grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
         {/* left: datapath + controls */}
         <div className="space-y-5">
           <Panel title={t("Instruction cycle")}>
@@ -267,7 +275,7 @@ function Lab() {
                 />
               </div>
             </div>
-            <div className="mt-4 min-h-[56px] rounded-xl border border-line bg-bg/60 px-4 py-3 font-mono text-[13px] leading-relaxed text-ink">
+            <div className="mt-4 rounded-xl border border-line bg-bg/60 px-4 py-3 font-mono text-[13px] leading-relaxed text-ink">
               <span key={cpu.cycles} className="rise-in inline-block">{cpu.note}</span>
             </div>
           </Panel>
@@ -338,7 +346,7 @@ function Lab() {
                     const isPc = cpu.pc === i && !cpu.halted;
                     return (
                       <tr key={i} className={cn("transition-colors duration-300", cur ? "bg-cpu/20" : isPc ? "bg-white/5" : "")}>
-                        <td className="w-8 py-1 pl-1 text-dim">{i}</td>
+                        <td className="w-8 py-1 ps-1 text-dim">{i}</td>
                         <td className="w-6 text-sky-400">{isPc ? "PC▸" : ""}</td>
                         <td className="w-12 text-dim">{hex(ins.word, 4)}</td>
                         <td className={cn("py-1", errByLine.has(ins.line) ? "text-bad" : cur ? "text-ink" : "text-mute")}>{ins.text}</td>
@@ -352,7 +360,7 @@ function Lab() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={t("Registers & PC")}>
           <Registers cpu={cpu} />
         </Panel>
@@ -385,7 +393,7 @@ function Lab() {
                 const cell = (b: boolean) => <td className={b ? "font-bold text-cpu" : "text-dim"}>{b ? 1 : 0}</td>;
                 return (
                   <tr key={op} className={cn("border-b border-line/50 transition-colors", live && "bg-cpu/15")}>
-                    <td className="px-2 py-1.5 text-left font-bold text-ink">{op}</td>
+                    <td className="px-2 py-1.5 text-start font-bold text-ink">{op}</td>
                     {cell(c.regWrite)}
                     <td className={c.aluSrcImm ? "text-mem" : "text-dim"}>{c.aluSrcImm ? "imm" : "reg"}</td>
                     <td className="text-mute">{c.aluOp}</td>
@@ -419,6 +427,20 @@ const PARTS: { name: string; color: string; text: string }[] = [
 export default function CpuModule() {
   const mod = getModule("cpu");
   const { t } = useLang();
+  const [manoId, setManoId] = useState(MANO_PRESETS[0].id);
+  const [manoSrc, setManoSrc] = useState(MANO_PRESETS[0].src);
+  const prog: ManoProg = {
+    id: manoId,
+    src: manoSrc,
+    setPreset: (id) => {
+      setManoId(id);
+      setManoSrc(MANO_PRESETS.find((p) => p.id === id)?.src ?? "");
+    },
+    setSrc: (s) => {
+      setManoId("custom");
+      setManoSrc(s);
+    },
+  };
   return (
     <div>
       <ModuleHeader mod={mod}>
@@ -523,6 +545,79 @@ export default function CpuModule() {
         lead={t("Who pulses which register, when? The answer is a state machine, and the Algorithmic State Machine chart is its blueprint: state boxes, decision boxes, conditional outputs. Below, the course's example machine is written as a chart, as a state table, and as real hardware — two MUXes feeding D flip-flops through a decoder.")}
       >
         <AsmControl />
+      </Section>
+
+      <Section
+        id="mano-machine"
+        mod={mod}
+        num="3.7"
+        title={t("Mano's Basic Computer, clock by clock")}
+        lead={t("A complete textbook machine: 4096 words of 16 bits, one accumulator, a common bus and 25 instructions. Every instruction runs as a sequence of timing steps T0, T1, …: fetch and decode take T0–T2, an indirect address costs T3, and the operation itself takes T3 to T6. Clock it one pulse at a time and watch which register transfers each pulse performs.")}
+      >
+        <ManoMachine prog={prog} />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.8"
+        title={t("The two-pass assembler")}
+        lead={t("Programs for the Basic Computer are written in symbols. The assembler reads the source twice: pass 1 only counts locations and builds the table of labels, pass 2 turns every line into a 16-bit word. Step through both passes, edit the source, then run the result in 3.7.")}
+      >
+        <ManoAssembler prog={prog} onRun={() => document.getElementById("mano-machine")?.scrollIntoView({ behavior: "smooth", block: "start" })} />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.9"
+        title={t("Microprogrammed control")}
+        lead={t("Instead of wiring the control logic, store it: every clock the control unit reads one microinstruction from a control memory, and its fields say which micro-operations to perform and where the next microinstruction is. This is Mano's version, for a small computer with four instructions: ADD, BRANCH, STORE and EXCHANGE.")}
+      >
+        <Microprogram />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.10"
+        title={t("General register organization")}
+        lead={t("Most CPUs keep operands in a set of registers rather than one accumulator. Two multiplexers choose the ALU's inputs, a decoder chooses which register receives the result, and a single control word sets all of it for one clock.")}
+      >
+        <GeneralRegs />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.11"
+        title={t("Stack organization")}
+        lead={t("A stack is last in, first out memory with one register, the stack pointer. It can be a small set of registers or a region of main memory. Arithmetic in reverse Polish notation fits it perfectly: convert the expression once, then every operator just works on the top of the stack.")}
+      >
+        <StackOrg />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.12"
+        title={t("Instruction formats and addressing modes")}
+        lead={t("How many addresses an instruction carries decides how long programs are and how long instructions are. The addressing mode then decides how the address field turns into the operand's effective address.")}
+      >
+        <Formats />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.13"
+        title={t("Program control")}
+        lead={t("Branches, subroutine calls and interrupts all change the PC. Conditional branches test status bits the ALU left behind; calls and interrupts save a way back.")}
+      >
+        <ProgramControl />
+      </Section>
+
+      <Section
+        mod={mod}
+        num="3.14"
+        title={t("RISC, CISC and register windows")}
+        lead={t("A CISC offers many powerful instructions; a RISC offers few simple ones that pipeline well and keeps operands in registers. Overlapped register windows, a RISC idea, make procedure calls cheap by passing parameters in shared registers.")}
+      >
+        <RegWindows />
       </Section>
     </div>
   );

@@ -11,7 +11,7 @@ const hex = (n: number, d = 3) => n.toString(16).toUpperCase().padStart(d, "0");
 function RamRomDiagrams() {
   const { t } = useLang();
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
       <Panel title={t("RAM — read/write memory")}>
         <div dir="ltr">
           <svg width={380} height={190} viewBox="0 0 380 190" className="max-w-full">

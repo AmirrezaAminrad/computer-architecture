@@ -13,6 +13,12 @@ import { useLang } from "../lib/i18n";
 import { cn } from "../utils/cn";
 import { Gantt } from "./pipeline/Gantt";
 import { LivePipe } from "./pipeline/LivePipe";
+import { Speedup } from "./pipeline/Speedup";
+import { FpPipe } from "./pipeline/FpPipe";
+import { BranchHandling } from "./pipeline/BranchHandling";
+import { VectorMem } from "./pipeline/VectorMem";
+import { Flynn } from "./pipeline/Flynn";
+import { Amdahl } from "./pipeline/Amdahl";
 
 const HAZARDS = [
   {
@@ -102,7 +108,7 @@ export default function PipelineModule() {
           </>
         }
       >
-        <Panel title={t("Program & options")} bodyClassName="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <Panel title={t("Program & options")} bodyClassName="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="space-y-3">
             <div className="flex flex-wrap gap-1.5">
               {PIPE_PRESETS.map((p) => (
@@ -349,8 +355,32 @@ export default function PipelineModule() {
         </Panel>
 
         <Callout title={ts("Beyond the 5-stage pipe")} tone="idea">
-          {t("Deeper pipelines raise the clock but make hazards costlier. Superscalar cores issue several instructions per cycle; out-of-order cores reorder independent ones to hide stalls; branch predictors guess outcomes far more cleverly than “not taken”. All of them are this same idea — keep every piece of hardware busy — pushed further, and all of them lean on the cache hierarchy from Module 03 to keep the front of the pipe fed.")}
+          {t("Deeper pipelines raise the clock but make hazards costlier. Superscalar cores issue several instructions per cycle; out-of-order cores reorder independent ones to hide stalls; branch predictors guess outcomes far more cleverly than “not taken”. All of them are this same idea — keep every piece of hardware busy — pushed further, and all of them lean on the cache hierarchy from Module 04 to keep the front of the pipe fed.")}
         </Callout>
+      </Section>
+
+      <Section mod={mod} num="5.4" title={ts("The speedup formula")} lead={t("Any task split into k equal segments can be pipelined, not only instructions. The space-time diagram below makes the formula visible: n tasks finish after k + n − 1 clocks.")}>
+        <Speedup />
+      </Section>
+
+      <Section mod={mod} num="5.5" title={ts("Arithmetic pipeline: floating-point addition")} lead={t("Floating-point addition naturally falls into four steps, so a hardware adder can work on four different additions at once, one in each segment, with a register between segments.")}>
+        <FpPipe />
+      </Section>
+
+      <Section mod={mod} num="5.6" title={ts("Delayed branch, delayed load and branch prediction")} lead={t("Section 5.1 showed stalling and predict-not-taken. RISC pipelines often let the compiler hide the penalty instead, and modern hardware predicts each branch from its own history.")}>
+        <BranchHandling />
+      </Section>
+
+      <Section mod={mod} num="5.7" title={ts("Vector processing and interleaved memory")} lead={t("Scientific code applies the same operation to long arrays. A vector processor issues one instruction for the whole array and feeds a pipelined unit from memory split into independent modules.")}>
+        <VectorMem />
+      </Section>
+
+      <Section mod={mod} num="5.8" title={ts("Flynn's taxonomy")} lead={t("Pipelining is one form of parallel processing. Flynn's classification gives the big picture: how many instruction streams and how many data streams a machine handles at once.")}>
+        <Flynn />
+      </Section>
+
+      <Section mod={mod} num="5.9" title={ts("Amdahl's law and the performance equation")} lead={t("Before adding hardware, ask how much of the work it can actually speed up. Amdahl's law answers that, and the CPU performance equation shows how instruction count, CPI and clock rate combine.")}>
+        <Amdahl />
       </Section>
     </div>
   );

@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import { useLang } from "../lib/i18n";
 import type { ModuleMeta } from "../lib/theme";
@@ -8,7 +8,7 @@ import type { ModuleMeta } from "../lib/theme";
 export function ModuleHeader({ mod, children }: { mod: ModuleMeta; children?: ReactNode }) {
   const { t } = useLang();
   return (
-    <header className="rise-in mb-10">
+    <header className="rise-in mb-8">
       <div className="mb-3 flex items-center gap-3">
         <span
           className={cn("rounded-md border px-2 py-0.5 font-mono text-xs font-semibold tracking-widest", mod.text, mod.border, mod.bgSoft)}
@@ -39,12 +39,12 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="mb-14 scroll-mt-24">
-      <div className="mb-5 flex items-baseline gap-3">
+    <section id={id} className="mb-12 scroll-mt-24 last:mb-0">
+      <div className="mb-4 flex items-baseline gap-3">
         <span className={cn("font-mono text-sm font-semibold", mod.text)}>{num}</span>
         <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">{title}</h2>
       </div>
-      {lead && <div className="mb-6 max-w-3xl text-[15px] leading-relaxed text-mute">{lead}</div>}
+      {lead && <div className="mb-5 max-w-3xl text-[15px] leading-relaxed text-mute">{lead}</div>}
       <div className="space-y-5">{children}</div>
     </section>
   );
@@ -172,8 +172,8 @@ export function Switch({
         style={{ backgroundColor: on ? color : "#1a2547" }}
       >
         <span
-          className="absolute top-0.5 h-[18px] w-[18px] rounded-full bg-white shadow transition-all duration-200"
-          style={{ left: on ? 22 : 2 }}
+          className="absolute top-0.5 h-[18px] w-[18px] rounded-full bg-white shadow transition-[inset-inline-start] duration-200 ease-out-quint"
+          style={{ insetInlineStart: on ? 22 : 2 }}
         />
       </span>
       <span>
@@ -190,15 +190,43 @@ export function Segmented<T extends string | number>({
   options,
   color = "#e8ecfb",
   className,
+  ariaLabel,
 }: {
   value: T;
   onChange: (v: T) => void;
   options: { value: T; label: ReactNode; title?: string }[];
   color?: string;
   className?: string;
+  ariaLabel?: string;
 }) {
+  const box = useRef<HTMLDivElement>(null);
+  const idx = options.findIndex((o) => o.value === value);
+  // One pill slides to the chosen option; it retargets from wherever it is if clicked mid-move.
+  const [pill, setPill] = useState<{ x: number; y: number; w: number; h: number; live: boolean } | null>(null);
+
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const measure = () => {
+      const b = el.querySelectorAll<HTMLElement>(":scope > button")[idx];
+      setPill((p) => (b ? { x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: b.offsetHeight, live: p !== null } : null));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    el.querySelectorAll(":scope > button").forEach((b) => ro.observe(b));
+    return () => ro.disconnect();
+  }, [idx, options.length]);
+
   return (
-    <div className={cn("inline-flex flex-wrap rounded-lg border border-line bg-bg/60 p-0.5", className)}>
+    <div ref={box} role="group" aria-label={ariaLabel} className={cn("relative inline-flex flex-wrap rounded-lg border border-line bg-bg/60 p-0.5", className)}>
+      {pill && (
+        <span
+          aria-hidden
+          className={cn("pointer-events-none absolute left-0 top-0 rounded-md shadow", pill.live && "transition-[transform,width,height,background-color] duration-[250ms] ease-out-quint")}
+          style={{ width: pill.w, height: pill.h, transform: `translate(${pill.x}px, ${pill.y}px)`, backgroundColor: color }}
+        />
+      )}
       {options.map((o) => {
         const sel = o.value === value;
         return (
@@ -206,18 +234,29 @@ export function Segmented<T extends string | number>({
             key={String(o.value)}
             type="button"
             title={o.title}
+            aria-pressed={sel}
             onClick={() => onChange(o.value)}
             className={cn(
-              "rounded-md px-2.5 py-1 text-xs font-semibold transition-all duration-150 sm:text-[13px]",
-              sel ? "text-bg shadow" : "text-mute hover:text-ink",
+              "relative rounded-md px-2.5 py-1 text-xs font-semibold transition-colors duration-150 sm:text-[13px]",
+              sel ? "text-bg" : "text-mute hover:text-ink",
             )}
-            style={sel ? { backgroundColor: color } : undefined}
+            style={sel && !pill ? { backgroundColor: color } : undefined}
           >
             {o.label}
           </button>
         );
       })}
     </div>
+  );
+}
+
+/** Chevron that grows into an arrow on hover/focus of the nearest `.group` (microinteractions.dev "chevron morph"). Points forward in both LTR and RTL. */
+export function ArrowCue({ back, className }: { back?: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden className={cn("arrow-cue inline-block shrink-0 align-[-0.125em]", back ? "-scale-x-100 rtl:scale-x-100" : "rtl:-scale-x-100", className)}>
+      <path className="arrow-cue-shaft" d="M3 8h9" />
+      <path className="arrow-cue-head" d="M8.5 4.5 12 8l-3.5 3.5" />
+    </svg>
   );
 }
 

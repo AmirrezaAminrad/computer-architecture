@@ -105,7 +105,7 @@ function Spatial() {
           <Slider label={t("Step")} value={p} min={0} max={N * N} onChange={(v) => { setP(v); setPlaying(false); }} color="#fbbf24" format={(v) => `${v} / ${N * N}`} />
         </div>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-4 md:grid-cols-2">
         <Grid title={t("Row-major walk")} sub="for r: for c: sum += A[r][c]" order={rowOrder} acc={rowSim.accesses} p={p} />
         <Grid title={t("Column-major walk")} sub="for c: for r: sum += A[r][c]" order={colOrder} acc={colSim.accesses} p={p} />
       </div>
@@ -168,7 +168,7 @@ function Temporal() {
           { n: passes },
         )}
       </p>
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="rounded-xl border border-line bg-bg/40 p-3 sm:p-4">
           <svg viewBox="0 0 600 270" className="w-full" role="img" aria-label={ts("Hit rate versus working set size")}>
             {[0, 0.25, 0.5, 0.75, 1].map((v) => (

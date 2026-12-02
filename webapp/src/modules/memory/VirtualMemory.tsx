@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button, Callout, Panel, Segmented, Stat, Tag, hex } from "../../components/ui";
 import { useLang } from "../../lib/i18n";
 import { TLB_STAIRCASE } from "../../lib/lab-data";
+import { SegmentPage } from "./SegmentPage";
 import { cn } from "../../utils/cn";
 
 /*
@@ -199,7 +200,7 @@ function BitField({ label, parts }: { label: ReactNode; parts: { bits: string; c
   );
 }
 
-export function VirtualMemory() {
+function PagingTlb() {
   const { t, ts, tf } = useLang();
   const [st, setSt] = useState<VmState>(freshState);
   const [presetId, setPresetId] = useState<string | null>("loop");
@@ -300,7 +301,7 @@ export function VirtualMemory() {
         </Button>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="space-y-3">
           {/* translation flow */}
           <div className="rounded-xl border border-line bg-bg/40 p-3.5">
@@ -452,5 +453,24 @@ export function VirtualMemory() {
         )}
       </Callout>
     </Panel>
+  );
+}
+
+export function VirtualMemory() {
+  const { t } = useLang();
+  const [tab, setTab] = useState<"paging" | "segment">("paging");
+  return (
+    <div className="space-y-5">
+      <Segmented
+        value={tab}
+        onChange={setTab}
+        color="#fbbf24"
+        options={[
+          { value: "paging", label: t("Paging & TLB") },
+          { value: "segment", label: t("Segment–page mapping") },
+        ]}
+      />
+      {tab === "paging" ? <PagingTlb /> : <SegmentPage />}
+    </div>
   );
 }

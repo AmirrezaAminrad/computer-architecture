@@ -1,0 +1,34 @@
+<section id="format" data-transition="fade" style="background:#0F1216;color:#ECE7DB;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#F0A332">&#8235;فصل ۱ · ماشین و دستورات</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;قالب دستور: ۱۶ بیت، سه بخش</h2>
+<p style="position:absolute;left:240px;top:282px;width:90px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#A9B0B8">15</p>
+<p style="position:absolute;left:330px;top:282px;width:270px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#A9B0B8">14 – 12</p>
+<p style="position:absolute;left:600px;top:282px;width:1080px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.4;text-align:center;color:#A9B0B8">11 – 0</p>
+<p id="bits" style="position:absolute;left:255px;top:330px;width:1450px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:100px;font-weight:700;line-height:1;letter-spacing:30px;text-align:left;white-space:nowrap;color:#ECE7DB"><span style="color:#F0A332">0</span><span style="color:#5CC4B4">010</span>000000000100</p>
+<div style="position:absolute;left:250px;top:452px;width:70px;height:8px;background:#F0A332;border-radius:4px"></div>
+<div style="position:absolute;left:340px;top:452px;width:250px;height:8px;background:#5CC4B4;border-radius:4px"></div>
+<div style="position:absolute;left:610px;top:452px;width:1060px;height:8px;background:#ECE7DB;border-radius:4px"></div>
+<p style="position:absolute;left:240px;top:478px;width:90px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.3;text-align:center;color:#F0A332">I</p>
+<p style="position:absolute;left:330px;top:478px;width:270px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.3;text-align:center;color:#5CC4B4">Opcode</p>
+<p style="position:absolute;left:600px;top:478px;width:1080px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.3;text-align:center;color:#ECE7DB">Address</p>
+<div data-build-in="rise 1" style="position:absolute;left:128px;top:590px;width:520px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#F0A332">I = 0</p>
+<p style="font-size:28px;line-height:1.6;color:#A9B0B8">&#8235;آدرس‌دهی Direct؛ اگر ۱ باشد Indirect</p>
+</div>
+<div data-build-in="rise 2" style="position:absolute;left:700px;top:590px;width:520px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#5CC4B4">Opcode = 010</p>
+<p style="font-size:28px;line-height:1.6;color:#A9B0B8">&#8235;دستور شماره‌ی ۲، یعنی LDA</p>
+</div>
+<div data-build-in="rise 3" style="position:absolute;left:1272px;top:590px;width:520px;display:flex;flex-direction:column;gap:8px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:36px;font-weight:700;line-height:1.4;color:#ECE7DB">Address = 004</p>
+<p style="font-size:28px;line-height:1.6;color:#A9B0B8">&#8235;خانه‌ای از حافظه که A در آن است</p>
+</div>
+<p data-build-in="fade 4" style="position:absolute;left:128px;top:790px;width:1664px;font-size:30px;line-height:1.6;color:#ECE7DB">&#8235;حالت خاص: &#8234;Opcode = 111&#8236; آدرس ندارد؛ با &#8234;I = 0&#8236; دستور Register-reference است و با &#8234;I = 1&#8236; دستور Input-Output.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#A9B0B8">&#8235;ماشین و دستورات · ۰۵</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;همان ۱۶ بیت، این بار باز شده. هر دستور کامپیوتر پایه سه بخش دارد.
+&#8235;(کلیک) بیت ۱۵ همان I است: صفر یعنی آدرس مستقیم، یک یعنی غیرمستقیم.
+&#8235;(کلیک) بیت‌های ۱۴ تا ۱۲ Opcode هستند. این‌جا 010 است، یعنی دستور شماره‌ی دو: LDA.
+&#8235;(کلیک) دوازده بیت پایین آدرس است: 004، همان خانه‌ای که A در آن قرار دارد. پس این ۱۶ بیت یعنی LDA A؛ جواب سؤال اسلاید اول.
+&#8235;(کلیک) یک حالت خاص: اگر Opcode برابر 111 باشد دیگر آدرسی در کار نیست و آن ۱۲ بیت نوع عمل را مشخص می‌کند. با I صفر دستور Register-reference و با I یک دستور I/O داریم.</aside>
+</section>

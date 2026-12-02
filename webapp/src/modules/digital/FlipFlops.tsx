@@ -3,6 +3,7 @@ import { Button, Callout, Panel, Segmented } from "../../components/ui";
 import { Lamp, SvgSwitch, Wire } from "../../components/gates";
 import { SIGNAL } from "../../lib/theme";
 import { useLang } from "../../lib/i18n";
+import { Conversion, LatchVsEdge, PresetClear, SetupHold, SrLatch } from "./FlipFlopExtras";
 
 type FFType = "SR" | "JK" | "D" | "T";
 
@@ -130,7 +131,7 @@ function FlipFlopDemo() {
         color="#fb923c"
         options={(["SR", "JK", "D", "T"] as FFType[]).map((v) => ({ value: v, label: `${v}-FF` }))}
       />
-      <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
         <Panel title={t("Pulse the clock — state changes only on the edge")} bodyClassName="overflow-x-auto">
           <div dir="ltr">
             <svg width={470} height={oneInput ? 240 : 260} className="max-w-full">
@@ -284,7 +285,7 @@ function JkFromD() {
 
 export function FlipFlops() {
   const { t } = useLang();
-  const [tab, setTab] = useState<"ff" | "jk">("ff");
+  const [tab, setTab] = useState<"ff" | "jk" | "sr" | "edge" | "async" | "timing" | "conv">("ff");
   return (
     <div className="space-y-5">
       <Segmented
@@ -294,10 +295,20 @@ export function FlipFlops() {
         options={[
           { value: "ff", label: t("The four flip-flops") },
           { value: "jk", label: t("JK from D + MUX (slide example)") },
+          { value: "sr", label: t("SR latch") },
+          { value: "edge", label: t("Latch vs master-slave vs edge") },
+          { value: "async", label: t("Preset & clear") },
+          { value: "timing", label: t("Setup & hold") },
+          { value: "conv", label: t("Conversion") },
         ]}
       />
       {tab === "ff" && <FlipFlopDemo />}
       {tab === "jk" && <JkFromD />}
+      {tab === "sr" && <SrLatch />}
+      {tab === "edge" && <LatchVsEdge />}
+      {tab === "async" && <PresetClear />}
+      {tab === "timing" && <SetupHold />}
+      {tab === "conv" && <Conversion />}
       <Callout title={t("Why the clock?")} tone="note">
         {t("A flip-flop is the memory unit of sequential circuits: it stores one bit, and only a clock pulse can move it to a new state. One shared clock is what lets millions of flip-flops change state in lockstep instead of chaos.")}
       </Callout>

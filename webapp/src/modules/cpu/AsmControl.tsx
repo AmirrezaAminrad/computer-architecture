@@ -28,7 +28,7 @@ function AsmAnatomy() {
     t("Every block of an ASM chart contains exactly one state box."),
   ];
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid grid-cols-1 items-start gap-5">
       <Panel title={t("The three boxes of an ASM chart")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={620} height={130} viewBox="0 0 620 130" className="max-w-full">
@@ -154,7 +154,8 @@ function MuxControl() {
   const inY = (base: number) => [base, base + 22, base + 44, base + 66];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid grid-cols-1 items-start gap-5">
+      {/* sits in half the page beside the ASM chart: stack, with the two small panels side by side */}
       <Panel title={t("MUX-based control — flip X, pulse the clock")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={730} height={400} viewBox="0 0 730 400" className="max-w-full">
@@ -252,7 +253,7 @@ function MuxControl() {
         </div>
       </Panel>
 
-      <div className="space-y-5">
+      <div className="grid items-start gap-5 sm:grid-cols-2">
         <Panel title={t("State table (present → next)")}>
           <table className="w-full max-w-[360px] text-center font-mono text-[13px]" dir="ltr">
             <thead>
@@ -295,7 +296,7 @@ export function AsmControl() {
   return (
     <div className="space-y-5">
       <AsmAnatomy />
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <AsmChart />
         <div className="space-y-5">
           <MuxControl />

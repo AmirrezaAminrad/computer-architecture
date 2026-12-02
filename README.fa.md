@@ -28,11 +28,13 @@
 
 ### اجرای ArchLab
 
-به [Node.js](https://nodejs.org) نسخهٔ ۲۰ یا بالاتر نیاز دارید.
+به [Node.js](https://nodejs.org) نسخهٔ ۲۰ یا بالاتر و git نیاز دارید. مخزن را همراه با زیرماژول (Logic Sim) کلون کنید:
 
 </div>
 
 ```bash
+git clone --recurse-submodules https://github.com/AmirrezaAminrad/computer-architecture.git
+cd computer-architecture
 ./start.sh        # macOS / Linux  (on Windows: double-click start.bat)
 ```
 
@@ -44,6 +46,7 @@
 </div>
 
 ```bash
+git submodule update --init   # if you cloned without --recurse-submodules
 cd webapp
 npm install
 npm run dev          # dev server with hot reload

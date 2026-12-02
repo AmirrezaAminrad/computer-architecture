@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* the Logic Sim submodule's classes */
+@source "../../Logic Sim/src";
 
 @theme {
   --color-bg: #070b17;
@@ -15,12 +17,17 @@
   --color-mem: #fbbf24;
   --color-pipe: #34d399;
   --color-vid: #f472b6;
+  --color-sim: #38bdf8;
+  --color-io: #a3e635;
   --color-good: #34d399;
   --color-bad: #fb7185;
   --color-warn: #fbbf24;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* microinteractions.dev ease-out-quint: fast start, long settle; used for every state change */
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {
@@ -76,6 +83,63 @@ html[dir="rtl"] body {
 html[dir="rtl"] {
   --font-sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
 }
+/* letter-spacing breaks the joins of Persian script; keep it only for Latin/mono text */
+html[dir="rtl"] [class*="tracking-"]:not(.font-mono) {
+  letter-spacing: 0;
+}
+
+/* language switch: a short crossfade (document.startViewTransition in lib/i18n.tsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-quint);
+}
+
+/* chevron → arrow (components/ui.tsx ArrowCue) */
+.arrow-cue path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 190ms var(--ease-out-quint);
+}
+.arrow-cue-shaft {
+  transform-origin: 12px 8px;
+  transform: scaleX(0);
+}
+.arrow-cue-head {
+  transform: translateX(-2.5px);
+}
+.group:focus-visible .arrow-cue-shaft {
+  transform: none;
+}
+.group:focus-visible .arrow-cue-head {
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .arrow-cue-shaft,
+  .group:hover .arrow-cue-head {
+    transform: none;
+  }
+}
+
+/* logo: a signal runs once along the die trace on hover */
+.logo-signal {
+  stroke-dasharray: 22 140;
+  stroke-dashoffset: 22;
+  opacity: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .logo-signal {
+    animation: logo-signal 750ms var(--ease-out-quint) both;
+  }
+}
+@keyframes logo-signal {
+  0% { stroke-dashoffset: 22; opacity: 1; }
+  80% { opacity: 1; }
+  100% { stroke-dashoffset: -100; opacity: 0; }
+}
 
 /* animated "current flowing" along active wires */
 @keyframes flow {
@@ -109,7 +173,8 @@ html[dir="rtl"] {
   }
 }
 .rise-in {
-  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* backwards, not both: a held transform would trap position:fixed children (the sim's drawers) */
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
 
 @keyframes pop {
@@ -184,7 +249,8 @@ input[type="range"]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .wire-active,
   .rise-in,
-  .pop {
+  .pop,
+  .group:hover .logo-signal {
     animation: none;
   }
   * {
@@ -272,3 +338,12 @@ input[type="range"]::-moz-range-thumb {
   border-color: rgba(240, 185, 90, 0.7);
   background: rgba(240, 185, 90, 0.1);
 }
+
+/* Assembly deck (src/slides): 1920×1080 slide canvas scaled into the page */
+.deck-slide { width: 1920px; height: 1080px; }
+.deck-slide section { position: relative; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; }
+.deck-slide aside { display: none; }
+.deck-box:fullscreen { display: flex; align-items: center; justify-content: center; border: 0; border-radius: 0; }
+.deck-box:fullscreen .deck-fade { width: min(100vw, 177.78vh); }
+.deck-fade { animation: deck-fade .35s ease both; }
+@keyframes deck-fade { from { opacity: 0; } }

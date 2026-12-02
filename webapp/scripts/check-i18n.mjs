@@ -5,6 +5,8 @@ import { fileURLToPath } from "url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
 const dictDir = path.join(root, "lib/strings");
+// the embedded workbench lives in the Logic Sim submodule; its t() keys are translated in lib/strings/fa-sim.tsx
+const lds = path.resolve(root, "../../Logic Sim/src");
 const unq = (s) => JSON.parse(`"${s}"`);
 const STR = String.raw`"((?:[^"\\\n]|\\.)+)"`;
 const KEY_RE = new RegExp(String.raw`(?:^|[{,])\s*` + STR + String.raw`\s*:`, "gm");
@@ -23,11 +25,11 @@ const dupes = [...owners].filter(([, files]) => files.length > 1);
 const walk = (d) =>
   fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
-      ? e.name === "strings" ? [] : walk(path.join(d, e.name))
+      ? e.name === "strings" || e.name === "__tests__" ? [] : walk(path.join(d, e.name))
       : /\.tsx?$/.test(e.name) ? [path.join(d, e.name)] : [],
   );
 const missing = new Set();
-for (const f of walk(root)) {
+for (const f of [...walk(root), ...walk(lds)]) {
   const src = fs.readFileSync(f, "utf8");
   for (const m of src.matchAll(CALL_RE)) {
     const k = unq(m[1]);

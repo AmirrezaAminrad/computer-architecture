@@ -3,7 +3,7 @@
 
 import type { Stage } from "./isa";
 
-export type ModuleId = "overview" | "logic" | "digital" | "cpu" | "memory" | "pipeline" | "videos";
+export type ModuleId = "overview" | "logic" | "digital" | "cpu" | "memory" | "pipeline" | "io" | "videos" | "sim";
 
 export interface ModuleMeta {
   id: ModuleId;
@@ -106,8 +106,22 @@ export const MODULES: ModuleMeta[] = [
     dot: "bg-pipe",
   },
   {
-    id: "videos",
+    id: "io",
     num: "06",
+    title: "Input / Output",
+    short: "I/O",
+    tagline: "How the CPU talks to keyboards, disks and the outside world",
+    question: "How does data get in and out?",
+    hex: "#a3e635",
+    text: "text-io",
+    bgSoft: "bg-io/10",
+    border: "border-io/50",
+    borderSoft: "border-io/20",
+    dot: "bg-io",
+  },
+  {
+    id: "videos",
+    num: "07",
     title: "Motion Reels",
     short: "Motion Reels",
     tagline: "The story of the machine, animated",
@@ -118,6 +132,20 @@ export const MODULES: ModuleMeta[] = [
     border: "border-vid/50",
     borderSoft: "border-vid/20",
     dot: "bg-vid",
+  },
+  {
+    id: "sim",
+    num: "08",
+    title: "Logic Sim Workbench",
+    short: "Logic Sim",
+    tagline: "Build and simulate real circuits, up to a toy CPU",
+    question: "Can I build it myself?",
+    hex: "#38bdf8",
+    text: "text-sim",
+    bgSoft: "bg-sim/10",
+    border: "border-sim/50",
+    borderSoft: "border-sim/20",
+    dot: "bg-sim",
   },
 ];
 

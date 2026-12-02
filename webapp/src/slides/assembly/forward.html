@@ -1,0 +1,40 @@
+<section id="forward" data-transition="magic" style="background:#0F1216;color:#ECE7DB;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#F0A332">&#8235;فصل ۳ · Assembler</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;مشکل Forward Reference</h2>
+<div id="prog" style="position:absolute;left:128px;top:320px;width:420px;padding:36px 40px;background:#171C22;border:1px solid rgba(255,255,255,0.12);border-radius:16px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:32px;line-height:1.5;text-align:left;color:#A9B0B8">
+<p>&#160;&#160;&#160;&#160;ORG 0</p>
+<p>&#160;&#160;&#160;&#160;<span style="color:#ECE7DB">LDA</span> <span style="color:#F0A332">A</span></p>
+<p>&#160;&#160;&#160;&#160;ADD B</p>
+<p>&#160;&#160;&#160;&#160;STA C</p>
+<p>&#160;&#160;&#160;&#160;HLT</p>
+<p><span style="color:#F0A332">A,</span>&#160;&#160;<span style="color:#ECE7DB">DEC 83</span></p>
+<p>B,&#160;&#160;DEC -23</p>
+<p>C,&#160;&#160;DEC 0</p>
+<p>&#160;&#160;&#160;&#160;END</p>
+</div>
+</div>
+<x-connector x1="560" y1="428" x2="604" y2="428" head="none" style="color:#F0A332;border-width:3px"></x-connector>
+<x-connector x1="604" y1="428" x2="604" y2="620" head="none" style="color:#F0A332;border-width:3px"></x-connector>
+<x-connector x1="604" y1="620" x2="560" y2="620" style="color:#F0A332;border-width:3px"></x-connector>
+<p style="position:absolute;left:632px;top:478px;width:360px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;font-weight:700;line-height:1.4;text-align:left;color:#F0A332">Forward Reference</p>
+<p style="position:absolute;left:632px;top:524px;width:360px;font-size:26px;line-height:1.6;text-align:left;color:#A9B0B8">&#8235;A چهار خط بعد تعریف می‌شود</p>
+<p data-build-in="fade 1" style="position:absolute;left:1040px;top:320px;width:752px;font-size:44px;font-weight:800;line-height:1.5">&#8235;راه‌حل: برنامه دو بار خوانده می‌شود</p>
+<div data-build-in="rise 2" style="position:absolute;left:1040px;top:430px;width:752px;padding:28px 32px;background:#171C22;border:1px solid rgba(255,255,255,0.12);border-radius:12px;display:flex;flex-direction:row-reverse;align-items:center;gap:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;font-weight:700;line-height:1.3;white-space:nowrap;color:#F0A332">Pass 1</p>
+<p style="flex:1;font-size:30px;line-height:1.6">&#8235;فقط آدرس Labelها پیدا می‌شود</p>
+</div>
+<div data-build-in="rise 3" style="position:absolute;left:1040px;top:570px;width:752px;padding:28px 32px;background:#171C22;border:1px solid rgba(255,255,255,0.12);border-radius:12px;display:flex;flex-direction:row-reverse;align-items:center;gap:28px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:40px;font-weight:700;line-height:1.3;white-space:nowrap;color:#5CC4B4">Pass 2</p>
+<p style="flex:1;font-size:30px;line-height:1.6">&#8235;ترجمه‌ی واقعی و تولید Object Program</p>
+</div>
+<p data-build-in="fade 4" style="position:absolute;left:1040px;top:720px;width:752px;font-size:28px;line-height:1.6;color:#A9B0B8">&#8235;ابزار کار: LC یا Location Counter؛ شمارنده‌ای که آدرس خط جاری را نگه می‌دارد.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#A9B0B8">&#8235;Assembler · ۱۴</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;ورودی Assembler برنامه‌ی نمادین یا Source Program است که خودش به صورت کاراکترهای ASCII در حافظه ذخیره شده. خروجی آن Object Program است؛ کد Binary آماده‌ی اجرا.
+&#8235;حالا جواب سؤال اسلاید قبل. به فلش نگاه کنید: LDA A در خط دوم آمده ولی A چهار خط بعد تعریف شده. به این وضعیت Forward Reference می‌گوییم. Assembler وقتی به LDA A می‌رسد هنوز آدرس A را نمی‌داند.
+&#8235;(کلیک) راه‌حل Mano ساده است: برنامه را دو بار بخوان.
+&#8235;(کلیک) در Pass 1 فقط آدرس همه‌ی Labelها پیدا می‌شود.
+&#8235;(کلیک) در Pass 2 ترجمه‌ی واقعی انجام می‌شود.
+&#8235;(کلیک) ابزار اصلی این کار Location Counter یا LC است که در هر لحظه آدرس خط جاری را نگه می‌دارد.</aside>
+</section>

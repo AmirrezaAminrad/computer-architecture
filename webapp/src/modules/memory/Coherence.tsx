@@ -212,7 +212,7 @@ function ProtocolToy() {
         <Button onClick={reset}>{t("↺ Reset")}</Button>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <CoreCard id="A" st={sim.st[0]} protocol={protocol} value={sim.x} />

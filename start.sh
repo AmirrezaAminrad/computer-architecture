@@ -8,6 +8,11 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 
+if [ ! -f "Logic Sim/src/Workbench.tsx" ]; then
+  echo "Fetching the Logic Sim workbench (git submodule)..."
+  git submodule update --init
+fi
+
 if [ ! -d webapp/node_modules ]; then
   echo "Installing dependencies - first run only, this takes a minute..."
   npm install --prefix webapp

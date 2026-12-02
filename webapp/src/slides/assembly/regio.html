@@ -1,0 +1,51 @@
+<section id="regio" data-transition="push" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۱ · ماشین و دستورات</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;دستورهای بدون آدرس: Register و I/O</h2>
+<div style="display:flex;flex-direction:row-reverse;gap:48px;padding:28px 0 0">
+<div style="width:1088px;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:700;line-height:1.6">&#8235;Register-reference · کد 7xxx</p>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CLA <span style="color:#4D535B">7800</span></p><p style="font-size:24px;line-height:1.6">&#8235;پاک کردن AC</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CLE <span style="color:#4D535B">7400</span></p><p style="font-size:24px;line-height:1.6">&#8235;پاک کردن E</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CMA <span style="color:#4D535B">7200</span></p><p style="font-size:24px;line-height:1.6">&#8235;متمم AC</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CME <span style="color:#4D535B">7100</span></p><p style="font-size:24px;line-height:1.6">&#8235;متمم E</p></div>
+</div>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CIR <span style="color:#4D535B">7080</span></p><p style="font-size:24px;line-height:1.6">&#8235;چرخش به راست</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">CIL <span style="color:#4D535B">7040</span></p><p style="font-size:24px;line-height:1.6">&#8235;چرخش به چپ</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">INC <span style="color:#4D535B">7020</span></p><p style="font-size:24px;line-height:1.6">&#8235;افزایش AC</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SPA <span style="color:#4D535B">7010</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر AC مثبت</p></div>
+</div>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SNA <span style="color:#4D535B">7008</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر AC منفی</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SZA <span style="color:#4D535B">7004</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر AC صفر</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SZE <span style="color:#4D535B">7002</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر E صفر</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">HLT <span style="color:#4D535B">7001</span></p><p style="font-size:24px;line-height:1.6">&#8235;توقف برنامه</p></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-size:28px;font-weight:700;line-height:1.6">&#8235;Input-Output · کد Fxxx</p>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">INP <span style="color:#4D535B">F800</span></p><p style="font-size:24px;line-height:1.6">&#8235;ورودی به AC</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">OUT <span style="color:#4D535B">F400</span></p><p style="font-size:24px;line-height:1.6">&#8235;خروجی از AC</p></div>
+</div>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SKI <span style="color:#4D535B">F200</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر &#8234;FGI = 1&#8236;</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:2px solid #0F6F64;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#0F6F64">SKO <span style="color:#4D535B">F100</span></p><p style="font-size:24px;line-height:1.6">&#8235;Skip اگر &#8234;FGO = 1&#8236;</p></div>
+</div>
+<div style="display:flex;flex-direction:row-reverse;gap:16px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">ION <span style="color:#4D535B">F080</span></p><p style="font-size:24px;line-height:1.6">&#8235;Interrupt روشن</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:12px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">IOF <span style="color:#4D535B">F040</span></p><p style="font-size:24px;line-height:1.6">&#8235;Interrupt خاموش</p></div>
+</div>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.6;padding:20px 0 0;color:#4D535B">&#8235;<b><span style="color:#0F6F64">دستورهای Skip</span></b> اگر شرط برقرار باشد دستور بعدی را رد می‌کنند؛ ترکیب Skip و BUN همان if است.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;ماشین و دستورات · ۰۸</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;دسته‌ی دوم و سوم دستورها آدرس ندارند.
+&#8235;دستورهای Register-reference همیشه با 7 شروع می‌شوند و هر کدام از ۱۲ بیت پایین یک عمل جداگانه است؛ مثلاً CLA یعنی 7800 که فقط بیت ۱۱ آن یک است.
+&#8235;کارت‌های حاشیه‌دار، دستورهای Skip هستند: اگر شرط برقرار باشد دستور بعدی رد می‌شود، یعنی PC یکی بیشتر زیاد می‌شود. با ترکیب Skip و BUN دستور شرطی مثل if می‌سازیم.
+&#8235;CIR و CIL چرخش به راست و چپ روی AC و E هستند؛ برای Shift و ضرب لازمشان داریم. HLT با کد 7001 برنامه را متوقف می‌کند.
+&#8235;دستورهای I/O با F شروع می‌شوند: INP و OUT یک کاراکتر جابه‌جا می‌کنند، SKI و SKO پرچم‌های FGI و FGO را بررسی می‌کنند و ION و IOF وقفه را روشن و خاموش می‌کنند.
+&#8235;با این ۲۵ دستور جعبه‌ابزار ما کامل است.</aside>
+</section>

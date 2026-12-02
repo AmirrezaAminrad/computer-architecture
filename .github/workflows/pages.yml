@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["webapp/**"]
+    paths: ["webapp/**", "Logic Sim", ".gitmodules"]
 permissions:
   contents: read
   pages: write
@@ -20,6 +20,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: true # the Logic Sim workbench
       - uses: actions/setup-node@v4
         with:
           node-version: 22

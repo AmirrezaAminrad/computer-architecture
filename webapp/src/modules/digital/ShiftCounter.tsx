@@ -3,6 +3,7 @@ import { Button, Callout, Panel, Segmented } from "../../components/ui";
 import { GateShape, SvgSwitch, Wire } from "../../components/gates";
 import { SIGNAL } from "../../lib/theme";
 import { useLang } from "../../lib/i18n";
+import { FreqDivider, RingJohnson, SerialAdder } from "./CounterExtras";
 
 /* ── Tab A: shift register ──────────────────────────────── */
 
@@ -29,7 +30,7 @@ function ShiftRegister() {
   const cellX = (i: number) => 70 + i * 116;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("Shift register — four D flip-flops in a row")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={560} height={330} viewBox="0 0 560 330" className="max-w-full">
@@ -189,7 +190,7 @@ function RippleCounter() {
   };
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("Ripple counter — four JK flip-flops, J = K = 1")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={560} height={210} viewBox="0 0 560 210" className="max-w-full">
@@ -275,7 +276,7 @@ function CounterDesign() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={t("Step 1 — the specification and its state table")}>
           <p className="mb-3 text-[13px] leading-relaxed text-mute">
             {t("Design a 2-bit counter with inputs E and x: when E = 0 the state freezes; when E = 1, x = 1 counts up and x = 0 counts down. (Course slide, Example 8.)")}
@@ -331,7 +332,7 @@ function CounterDesign() {
         </Panel>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={t("Step 3 — K-maps give the equations")}>
           <div className="flex flex-wrap items-start gap-6">
             <div dir="ltr">
@@ -421,7 +422,7 @@ function CounterDesign() {
 
 export function ShiftCounter() {
   const { t } = useLang();
-  const [tab, setTab] = useState<"shift" | "count" | "design">("shift");
+  const [tab, setTab] = useState<"shift" | "count" | "design" | "ring" | "div" | "serial">("shift");
   return (
     <div className="space-y-5">
       <Segmented
@@ -432,11 +433,17 @@ export function ShiftCounter() {
           { value: "shift", label: t("Shift registers") },
           { value: "count", label: t("Ripple counter") },
           { value: "design", label: t("Design a counter (slide Ex 8)") },
+          { value: "ring", label: t("Ring & Johnson") },
+          { value: "div", label: t("Frequency division") },
+          { value: "serial", label: t("Serial adder") },
         ]}
       />
       {tab === "shift" && <ShiftRegister />}
       {tab === "count" && <RippleCounter />}
       {tab === "design" && <CounterDesign />}
+      {tab === "ring" && <RingJohnson />}
+      {tab === "div" && <FreqDivider />}
+      {tab === "serial" && <SerialAdder />}
       <Callout title={t("From parts to behaviour")} tone="idea">
         {t("This is the standard workflow of sequential design: write the state table, convert it through the flip-flop's excitation table, minimize with K-maps, and wire the result. Everything in module 03's control unit is built the same way, just at a larger scale.")}
       </Callout>

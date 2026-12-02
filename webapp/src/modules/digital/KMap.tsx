@@ -128,7 +128,7 @@ export function KMap() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
         <Panel title={t("Karnaugh map — click cells to toggle 1s")} bodyClassName="overflow-x-auto">
           <div dir="ltr">
             <svg width={W} height={H} className="max-w-full">
@@ -277,7 +277,7 @@ function QmPanel({ dim, ones }: { dim: Dim; ones: Set<number> }) {
             <table className="border-separate border-spacing-0 font-mono text-[13px]" dir="ltr">
               <thead>
                 <tr>
-                  <th className="px-3 py-1 text-left text-dim">{t("Prime")}</th>
+                  <th className="px-3 py-1 text-start text-dim">{t("Prime")}</th>
                   {minterms.map((m) => (
                     <th key={m} className="px-2 py-1 text-dim">{m}</th>
                   ))}
@@ -291,7 +291,7 @@ function QmPanel({ dim, ones }: { dim: Dim; ones: Set<number> }) {
                     <tr key={p.bits} className={used ? "font-semibold text-ink" : "text-mute"}>
                       <td className="whitespace-nowrap px-3 py-1">
                         {qmTerm(p.bits)} <span className="text-dim">{p.bits}</span>
-                        {ess && <span className="ml-2 text-[#fb923c]">{t("essential")}</span>}
+                        {ess && <span className="ms-2 text-[#fb923c]">{t("essential")}</span>}
                       </td>
                       {minterms.map((m) => (
                         <td key={m} className="px-2 py-1 text-center" style={{ color: p.ms.includes(m) ? (ess ? "#fb923c" : undefined) : "#31406e" }}>

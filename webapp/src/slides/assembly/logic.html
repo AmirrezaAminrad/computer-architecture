@@ -1,0 +1,55 @@
+<section id="logic" data-transition="fade" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۴ · برنامه‌نویسی در عمل</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;عملیات منطقی و Shift، ساخته با دست</h2>
+<div style="display:flex;flex-direction:row-reverse;gap:32px;padding:32px 0 0">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:800;line-height:1.5">&#8235;OR از AND و CMA</h3>
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.6;color:#4D535B">A OR B = (A' AND B')'</p>
+<div style="flex:1;min-height:8px"></div>
+<div style="background:#0F1216;border-radius:12px;padding:24px 28px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p>LDA A</p>
+<p><span style="color:#F0A332">CMA</span></p>
+<p>STA TMP</p>
+<p>LDA B</p>
+<p><span style="color:#F0A332">CMA</span></p>
+<p>AND TMP</p>
+<p><span style="color:#F0A332">CMA</span></p>
+</div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:800;line-height:1.5">&#8235;Logical Shift</h3>
+<p style="font-size:26px;line-height:1.6;color:#4D535B">&#8235;قبل از چرخش، E صفر می‌شود تا صفر وارد شود</p>
+<div style="flex:1;min-height:8px"></div>
+<div style="background:#0F1216;border-radius:12px;padding:24px 28px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p><span style="color:#F0A332">CLE</span></p>
+<p>CIR&#160;&#160;&#160;<span style="color:#5CC4B4">/ shift right</span></p>
+<p>&#160;</p>
+<p><span style="color:#F0A332">CLE</span></p>
+<p>CIL&#160;&#160;&#160;<span style="color:#5CC4B4">/ shift left</span></p>
+</div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-size:32px;font-weight:800;line-height:1.5">&#8235;Arithmetic Shift Right</h3>
+<p style="font-size:26px;line-height:1.6;color:#4D535B">&#8235;بیت علامت باید حفظ شود: E برابر علامت AC</p>
+<div style="flex:1;min-height:8px"></div>
+<div style="background:#0F1216;border-radius:12px;padding:24px 28px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p>CLE</p>
+<p><span style="color:#F0A332">SPA</span>&#160;&#160;&#160;<span style="color:#5CC4B4">/ AC &gt;= 0 ?</span></p>
+<p><span style="color:#F0A332">CME</span>&#160;&#160;&#160;<span style="color:#5CC4B4">/ E = 1</span></p>
+<p>CIR</p>
+</div>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;برنامه‌نویسی در عمل · ۲۰</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;کامپیوتر پایه از عملیات منطقی فقط AND و متمم یعنی CMA را دارد. بقیه را باید بسازیم.
+&#8235;کارت راست، OR: از قانون De Morgan استفاده می‌کنیم. A را متمم می‌کنیم و موقتاً در TMP می‌گذاریم، B را متمم می‌کنیم، این دو را AND می‌کنیم و حاصل را دوباره متمم می‌کنیم. هفت دستور برای یک OR.
+&#8235;کارت وسط، Shift منطقی: فقط دستورهای چرخش CIR و CIL را داریم که از E عبور می‌کنند. پس کافی است قبل از چرخش E را با CLE صفر کنیم تا صفر وارد شود.
+&#8235;کارت چپ، Shift حسابی به راست که ظریف‌تر است: بیت علامت باید حفظ شود. اگر AC مثبت باشد SPA دستور بعدی را رد می‌کند و E صفر می‌ماند. اگر منفی باشد CME مقدار E را یک می‌کند؛ پس بعد از چرخش، بیت علامت همان یک می‌ماند.</aside>
+</section>

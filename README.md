@@ -23,13 +23,20 @@ its memory-hierarchy pages can switch between textbook numbers and numbers
 measured on a real machine, and ArchLab links back to the lab write-up behind
 each claim.
 
+ArchLab's **Logic Sim Workbench** page is the [Logic Design Sim](https://github.com/AmirrezaAminrad/logic-design-sim)
+project, included as a git submodule in [`Logic Sim/`](https://github.com/AmirrezaAminrad/logic-design-sim). The two share
+one set of Mano Basic Computer programs: ArchLab runs them on a register-level machine, the workbench on a
+gate-level one, and each lets you jump to the other.
+
 ## Quick start
 
 ### Try ArchLab
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 20 or newer and git. Clone with the submodule:
 
 ```bash
+git clone --recurse-submodules https://github.com/AmirrezaAminrad/computer-architecture.git
+cd computer-architecture
 ./start.sh        # macOS / Linux  (on Windows: double-click start.bat)
 ```
 
@@ -37,6 +44,7 @@ The script installs dependencies on the first run, starts the dev server and ope
 <http://localhost:5180>. Prefer to do it by hand?
 
 ```bash
+git submodule update --init   # if you cloned without --recurse-submodules
 cd webapp
 npm install
 npm run dev          # dev server with hot reload

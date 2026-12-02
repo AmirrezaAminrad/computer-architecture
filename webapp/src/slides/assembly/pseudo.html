@@ -1,0 +1,43 @@
+<section id="pseudo" data-transition="fade" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۲ · زبان Assembly</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;Pseudo-instruction: دستور به Assembler، نه CPU</h2>
+<div style="display:flex;flex-direction:column;gap:32px;padding:32px 0 0">
+<div style="display:flex;flex-direction:row-reverse;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:700;line-height:1.3">ORG N</h3>
+<p style="font-size:28px;line-height:1.6">&#8235;خط بعدی در آدرس N حافظه قرار می‌گیرد</p>
+<div style="flex:1;min-height:16px"></div>
+<p style="align-self:flex-end;font-size:24px;font-weight:700;line-height:1.6;padding:6px 18px;border:1px solid #4D535B;border-radius:24px;color:#4D535B">&#8235;کلمه‌ای اشغال نمی‌کند</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:700;line-height:1.3">END</h3>
+<p style="font-size:28px;line-height:1.6">&#8235;پایان برنامه‌ی نمادین</p>
+<div style="flex:1;min-height:16px"></div>
+<p style="align-self:flex-end;font-size:24px;font-weight:700;line-height:1.6;padding:6px 18px;border:1px solid #4D535B;border-radius:24px;color:#4D535B">&#8235;کلمه‌ای اشغال نمی‌کند</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:700;line-height:1.3">DEC N</h3>
+<p style="font-size:28px;line-height:1.6">&#8235;عدد دهدهی علامت‌دار؛ منفی‌ها به صورت مکمل ۲</p>
+<div style="flex:1;min-height:16px"></div>
+<p style="align-self:flex-end;font-size:24px;font-weight:700;line-height:1.6;padding:6px 18px;background:#F0A332;border-radius:24px;color:#171A1F">&#8235;یک کلمه‌ی حافظه</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FBF8F1;border:1px solid #D9D2C2;border-radius:16px;padding:32px">
+<h3 style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:64px;font-weight:700;line-height:1.3">HEX N</h3>
+<p style="font-size:28px;line-height:1.6">&#8235;عدد هگزادسیمال که مستقیم Binary می‌شود</p>
+<div style="flex:1;min-height:16px"></div>
+<p style="align-self:flex-end;font-size:24px;font-weight:700;line-height:1.6;padding:6px 18px;background:#F0A332;border-radius:24px;color:#171A1F">&#8235;یک کلمه‌ی حافظه</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:40px;background:#0F1216;border-radius:16px;padding:28px 40px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:44px;font-weight:700;line-height:1.3;color:#F0A332">ORG 100</p>
+<p style="flex:1;font-size:32px;line-height:1.6;color:#ECE7DB">&#8235;یعنی آدرس ۲۵۶ دهدهی، نه ۱۰۰؛ N در ORG همیشه Hex است.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;زبان Assembly · ۱۱</p>
+<aside>&#8235;زمان: حدود ۱ دقیقه.
+&#8235;بعضی دستورها اصلاً برای CPU نیستند؛ به Assembler می‌گویند چه کار کند. به این‌ها Pseudo-instruction می‌گوییم و چهار تا داریم.
+&#8235;ORG N می‌گوید خط بعدی در کدام آدرس حافظه بنشیند. END پایان برنامه را مشخص می‌کند.
+&#8235;DEC و HEX برای تعریف داده‌اند: DEC یک عدد دهدهی علامت‌دار را Binary می‌کند و عددهای منفی به صورت مکمل ۲ ذخیره می‌شوند. HEX همین کار را برای عدد هگزادسیمال می‌کند.
+&#8235;به برچسب پایین کارت‌ها دقت کنید: DEC و HEX هر کدام یک کلمه‌ی حافظه می‌گیرند، ولی ORG و END هیچ کدی تولید نمی‌کنند.
+&#8235;و یک اشتباه رایج امتحانی: عدد جلوی ORG هگزادسیمال است. ORG 100 یعنی آدرس ۲۵۶، نه ۱۰۰.</aside>
+</section>

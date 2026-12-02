@@ -1,0 +1,48 @@
+<section id="loop" data-transition="fade" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۴ · برنامه‌نویسی در عمل</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;Loop: جمع ۱۰۰ عدد</h2>
+<div style="display:flex;flex-direction:row;gap:64px;padding:32px 0 0">
+<div style="width:500px;background:#0F1216;border-radius:16px;padding:32px 36px">
+<div data-text style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:28px;line-height:1.5;text-align:left;color:#ECE7DB">
+<p>&#160;&#160;&#160;&#160;&#160;ORG 100</p>
+<p>&#160;&#160;&#160;&#160;&#160;LDA ADS</p>
+<p>&#160;&#160;&#160;&#160;&#160;STA PTR</p>
+<p>&#160;&#160;&#160;&#160;&#160;LDA NBR</p>
+<p>&#160;&#160;&#160;&#160;&#160;STA CTR</p>
+<p>&#160;&#160;&#160;&#160;&#160;CLA</p>
+<p><span style="color:#F0A332">LOP,</span>&#160;ADD PTR I</p>
+<p>&#160;&#160;&#160;&#160;&#160;ISZ PTR</p>
+<p>&#160;&#160;&#160;&#160;&#160;<span style="color:#F0A332">ISZ CTR</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;BUN <span style="color:#F0A332">LOP</span></p>
+<p>&#160;&#160;&#160;&#160;&#160;STA SUM</p>
+<p>&#160;&#160;&#160;&#160;&#160;HLT</p>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:96px;font-weight:700;line-height:1.1;color:#9A5500">CTR = -100</p>
+<p style="font-size:36px;font-weight:800;line-height:1.6">&#8235;Counter از عدد منفی شروع می‌شود</p>
+<p style="font-size:28px;line-height:1.6;color:#4D535B">&#8235;چون ISZ فقط افزایش می‌دهد و فقط با رسیدن به صفر دستور بعدی را رد می‌کند.</p>
+<div style="flex:1"></div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:16px 0;border-top:1px solid #D9D2C2">
+<p style="width:220px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">ADD PTR I</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;عددی که PTR به آن اشاره می‌کند جمع می‌شود</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:16px 0;border-top:1px solid #D9D2C2">
+<p style="width:220px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4">ISZ PTR</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;Pointer به عدد بعدی می‌رود؛ هرگز صفر نمی‌شود</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:16px 0;border-top:1px solid #D9D2C2">
+<p style="width:220px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;font-weight:700;line-height:1.4;color:#9A5500">ISZ CTR</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;بعد از ۱۰۰ دور صفر می‌شود و BUN LOP رد می‌شود</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;برنامه‌نویسی در عمل · ۱۸</p>
+<aside>&#8235;زمان: حدود ۱.۵ دقیقه.
+&#8235;اولین ساختار، حلقه است. می‌خواهیم ۱۰۰ عدد را که از آدرس 150 به بعد ذخیره شده‌اند جمع کنیم.
+&#8235;چهار خط اول آماده‌سازی است: آدرس شروع در PTR و عدد منفی ۱۰۰ در CTR قرار می‌گیرد و CLA مقدار AC را صفر می‌کند.
+&#8235;دو متغیر کلیدی داریم. PTR یک Pointer است که آدرس عدد جاری را نگه می‌دارد؛ ADD PTR I به صورت Indirect عددی را که PTR به آن اشاره می‌کند جمع می‌کند.
+&#8235;CTR شمارنده است و ترفند زیبا این‌جاست: از منفی ۱۰۰ شروع می‌کنیم، نه از ۱۰۰. چون ISZ فقط افزایش می‌دهد و فقط وقتی به صفر برسد کاری می‌کند. بعد از ۱۰۰ دور CTR صفر می‌شود، BUN LOP رد می‌شود و از حلقه خارج می‌شویم.
+&#8235;ISZ PTR هم Pointer را جلو می‌برد. چون PTR یک آدرس است و هیچ‌وقت صفر نمی‌شود، این ISZ هرگز چیزی را رد نمی‌کند؛ فقط به جای INC برای حافظه استفاده شده.
+&#8235;داده‌ها (ADS و NBR و بقیه) روی اسلاید نیامده‌اند: ADS برابر HEX 150 و NBR برابر DEC -100 است.</aside>
+</section>

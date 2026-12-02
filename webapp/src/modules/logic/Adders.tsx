@@ -4,6 +4,7 @@ import { Button, Callout, Panel, Segmented } from "../../components/ui";
 import { SIGNAL } from "../../lib/theme";
 import { useLang } from "../../lib/i18n";
 import { cn } from "../../utils/cn";
+import { AddSub, BcdAdder, Comparator, Lookahead } from "./AdderVariants";
 
 
 function Label({ x, y, children, anchor = "start" }: { x: number; y: number; children: string; anchor?: "start" | "middle" | "end" }) {
@@ -195,7 +196,7 @@ function Bit({ v, onClick, label }: { v: number; onClick?: () => void; label: st
 
 export function Adders() {
   const { t } = useLang();
-  const [which, setWhich] = useState<"half" | "full" | "ripple">("half");
+  const [which, setWhich] = useState<"half" | "full" | "ripple" | "addsub" | "cla" | "bcd" | "cmp">("half");
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -206,6 +207,10 @@ export function Adders() {
             { value: "half", label: t("Half adder") },
             { value: "full", label: t("Full adder") },
             { value: "ripple", label: t("4-bit ripple-carry") },
+            { value: "addsub", label: t("Adder-subtractor") },
+            { value: "cla", label: t("Carry-lookahead") },
+            { value: "bcd", label: t("BCD adder") },
+            { value: "cmp", label: t("Subtractor & comparator") },
           ]}
           color="#22d3ee"
         />
@@ -213,11 +218,19 @@ export function Adders() {
           {which === "half" && t("Adds two bits. Can't accept a carry-in, so it can only be the lowest bit.")}
           {which === "full" && t("Adds two bits plus a carry-in: two half adders and an OR gate.")}
           {which === "ripple" && t("Chain n full adders to add n-bit numbers.")}
+          {which === "addsub" && t("One XOR per bit turns the adder into a subtractor.")}
+          {which === "cla" && t("Compute every carry at once instead of waiting for it to ripple.")}
+          {which === "bcd" && t("Decimal digits, added in binary and corrected.")}
+          {which === "cmp" && t("Borrow instead of carry; then compare two numbers bit by bit.")}
         </span>
       </div>
 
       {which === "half" && <HalfAdderPanel />}
       {which === "full" && <FullAdderPanel />}
+      {which === "addsub" && <AddSub />}
+      {which === "cla" && <Lookahead />}
+      {which === "bcd" && <BcdAdder />}
+      {which === "cmp" && <Comparator />}
       {which === "ripple" && (
         <Panel title={t("4-bit ripple-carry adder")}>
           <Ripple />

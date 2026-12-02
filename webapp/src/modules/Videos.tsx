@@ -61,11 +61,11 @@ export default function Videos() {
 
       <Section
         mod={mod}
-        num="6.1"
+        num="7.1"
         title={ts("Watch")}
         lead={t("Every reel is drawn live on a canvas by TypeScript code in this repo (src/reels) — no video files. Click to play, scrub the timeline, press F for fullscreen, M for sound.")}
       >
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <Panel title={t(reel.title)} right={<Tag color={mod.hex}>{reel.length === "4 scenes" || reel.length === "~100 BC" ? t(reel.length) : reel.length}</Tag>} bodyClassName="p-3 sm:p-4">
             <Suspense fallback={<div className="flex aspect-video w-full items-center justify-center rounded-xl border border-line bg-black text-xs tracking-widest text-dim">{t("Loading reel…")}</div>}>
               <div key={reel.id} className="overflow-hidden rounded-xl border border-line bg-black" role="region" aria-label={ts(reel.title)}>

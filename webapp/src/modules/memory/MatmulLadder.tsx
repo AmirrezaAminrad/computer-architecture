@@ -58,7 +58,7 @@ export function MatmulLadder() {
 
   return (
     <Panel title={t("Measured on real hardware — matmul n = 1024")}>
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
           <p className="mb-4 max-w-3xl text-sm leading-relaxed text-mute">
             {t("The two toys above are 8×8. The lab took the same ideas to a real 1024×1024 matrix multiply on a")}{" "}

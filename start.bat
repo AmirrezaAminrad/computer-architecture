@@ -9,6 +9,16 @@ if errorlevel 1 (
   exit /b 1
 )
 
+if not exist "Logic Sim\src\Workbench.tsx" (
+  echo Fetching the Logic Sim workbench - git submodule...
+  git submodule update --init
+  if errorlevel 1 (
+    echo Could not fetch the Logic Sim submodule - see the error above.
+    pause
+    exit /b 1
+  )
+)
+
 if not exist "webapp\node_modules" (
   echo Installing dependencies - first run only, this takes a minute...
   call npm install --prefix webapp

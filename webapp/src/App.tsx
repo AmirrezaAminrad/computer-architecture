@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { MODULES, getModule, type ModuleId } from "./lib/theme";
 import { useLang, type Lang } from "./lib/i18n";
 import { cn } from "./utils/cn";
+import { ArrowCue, Segmented } from "./components/ui";
 import CpuModule from "./modules/Cpu";
 import Digital from "./modules/Digital";
 import Logic from "./modules/Logic";
@@ -9,6 +10,8 @@ import Memory from "./modules/Memory";
 import Overview from "./modules/Overview";
 import PipelineModule from "./modules/Pipeline";
 import Videos from "./modules/Videos";
+import Sim from "./modules/Sim";
+import Io from "./modules/Io";
 
 const IDS = MODULES.map((m) => m.id);
 
@@ -17,54 +20,54 @@ function readHash(): ModuleId {
   return IDS.includes(h) ? h : "overview";
 }
 
-function LangToggle({ className }: { className?: string }) {
+function LangToggle() {
   const { lang, setLang, ts } = useLang();
-  const opts: { value: Lang; label: string }[] = [
-    { value: "en", label: "EN" },
-    { value: "fa", label: "فا" },
-  ];
   return (
-    <div className={cn("inline-flex rounded-lg border border-line bg-bg/60 p-0.5", className)} role="group" aria-label={ts("Language")}>
-      {opts.map((o) => (
-        <button
-          key={o.value}
-          type="button"
-          onClick={() => setLang(o.value)}
-          aria-pressed={lang === o.value}
-          className={cn(
-            "rounded-md px-2.5 py-1 text-xs font-bold transition-all duration-150",
-            lang === o.value ? "bg-ink text-bg shadow" : "text-mute hover:text-ink",
-          )}
-        >
-          {o.label}
-        </button>
-      ))}
-    </div>
+    <Segmented<Lang>
+      value={lang}
+      onChange={setLang}
+      ariaLabel={ts("Language")}
+      className="shrink-0 flex-nowrap"
+      options={[
+        { value: "en", label: "EN" },
+        { value: "fa", label: "فا" },
+      ]}
+    />
   );
 }
 
+const PINS = [11, 19];
+
 function Logo() {
   const { t } = useLang();
+  const g = useId(); // two logos render at once (sidebar + top bar): each needs its own gradient id
   return (
-    <div className="flex items-center gap-2.5">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden>
-        <rect x="1.5" y="1.5" width="27" height="27" rx="7" fill="#0d1427" stroke="#2f3f6e" strokeWidth="1.5" />
-        <rect x="8" y="8" width="14" height="14" rx="3" fill="none" stroke="#22d3ee" strokeWidth="1.8" />
-        {[10, 15, 20].map((p) => (
-          <g key={p} stroke="#a78bfa" strokeWidth="1.8" strokeLinecap="round">
-            <line x1={p} y1="3.5" x2={p} y2="8" />
-            <line x1={p} y1="22" x2={p} y2="26.5" />
-            <line x1="3.5" y1={p} x2="8" y2={p} />
-            <line x1="22" y1={p} x2="26.5" y2={p} />
-          </g>
-        ))}
-        <circle cx="15" cy="15" r="2.4" fill="#34d399" />
+    <span className="flex items-center gap-2.5 text-start">
+      <svg className="shrink-0" width="30" height="30" viewBox="0 0 30 30" aria-hidden>
+        <defs>
+          <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#22d3ee" />
+            <stop offset="1" stopColor="#a78bfa" />
+          </linearGradient>
+        </defs>
+        <g stroke="#3a4b80" strokeWidth="1.6" strokeLinecap="round">
+          {PINS.map((p) => (
+            <path key={p} d={`M${p} 1.8V5.5M${p} 24.5v3.7M1.8 ${p}H5.5M24.5 ${p}h3.7`} />
+          ))}
+        </g>
+        <rect x="5.5" y="5.5" width="19" height="19" rx="5" fill="#0d1427" stroke={`url(#${g})`} strokeWidth="1.6" />
+        <path d="M10.5 19.5V15h9v-4.5" fill="none" stroke="#e8ecfb" strokeOpacity="0.85" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="logo-signal" pathLength="100" d="M10.5 19.5V15h9v-4.5" fill="none" stroke="#34d399" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="10.5" cy="19.5" r="1.6" fill="#22d3ee" />
+        <circle cx="19.5" cy="10.5" r="2.1" fill="#34d399" />
       </svg>
-      <div className="leading-tight">
-        <div className="text-[17px] font-bold tracking-tight text-ink">ArchLab</div>
-        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-dim">{t("Computer Architecture")}</div>
-      </div>
-    </div>
+      <span className="leading-tight">
+        <span className="block text-[17px] font-bold tracking-tight text-ink">
+          Arch<span className="bg-linear-to-r from-logic to-cpu bg-clip-text text-transparent">Lab</span>
+        </span>
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-dim rtl:text-[11px]">{t("Computer Architecture")}</span>
+      </span>
+    </span>
   );
 }
 
@@ -93,6 +96,32 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [page]);
 
+  // sidebar: one highlight slides to the active module (microinteractions.dev "tab indicator", vertical)
+  const sideNav = useRef<HTMLElement>(null);
+  const topNav = useRef<HTMLElement>(null);
+  const [mark, setMark] = useState<{ y: number; h: number; live: boolean } | null>(null);
+  useLayoutEffect(() => {
+    const nav = sideNav.current;
+    if (!nav) return;
+    const measure = () => {
+      const a = nav.querySelector<HTMLElement>('[aria-current="page"]');
+      setMark((m) => (a ? { y: a.offsetTop, h: a.offsetHeight, live: m !== null } : null));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [page]);
+  // top bar: keep the active pill in view
+  useEffect(() => {
+    const nav = topNav.current;
+    const a = nav?.querySelector('[aria-current="page"]');
+    if (!nav || !a) return;
+    // scroll only the pill row (scrollIntoView would also fight the page's scroll-to-top); rect maths works in RTL too
+    const n = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+    nav.scrollBy({ left: r.left + r.width / 2 - (n.left + n.width / 2), behavior: "smooth" });
+  }, [page]);
+
   const idx = IDS.indexOf(page);
   const prev = idx > 0 ? MODULES[idx - 1] : null;
   const next = idx < MODULES.length - 1 ? MODULES[idx + 1] : null;
@@ -101,13 +130,17 @@ export default function App() {
     <div className="min-h-screen lg:ps-[272px]">
       {/* sidebar (desktop) */}
       <aside className="fixed inset-y-0 start-0 hidden w-[272px] flex-col border-e border-line bg-bg/80 px-4 py-6 backdrop-blur lg:flex">
-        <div className="mb-4 flex items-start justify-between gap-2">
-          <button onClick={() => go("overview")} className="px-2 text-start" aria-label={ts("ArchLab home")}>
-            <Logo />
-          </button>
-          <LangToggle />
-        </div>
-        <nav className="flex-1 space-y-1.5" aria-label={ts("Modules")}>
+        <button onClick={() => go("overview")} className="group mb-4 self-start rounded-lg px-1 text-start" aria-label={ts("ArchLab home")}>
+          <Logo />
+        </button>
+        <nav ref={sideNav} className="relative -mx-1 flex-1 space-y-1 overflow-y-auto px-1" aria-label={ts("Modules")}>
+          {mark && (
+            <span
+              aria-hidden
+              className={cn("pointer-events-none absolute inset-x-0 top-0 rounded-xl border bg-white/[0.06]", mark.live && "transition-[transform,height,border-color] duration-[250ms] ease-out-quint")}
+              style={{ height: mark.h, transform: `translateY(${mark.y}px)`, borderColor: getModule(page).hex + "80" }}
+            />
+          )}
           {MODULES.map((m) => {
             const active = m.id === page;
             return (
@@ -116,8 +149,8 @@ export default function App() {
                 onClick={() => go(m.id)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative flex w-full items-start gap-3 rounded-xl border px-3 py-3 text-start transition-all duration-200",
-                  active ? cn("bg-white/[0.06]", m.border) : "border-transparent hover:bg-white/5",
+                  "group relative flex w-full items-start gap-3 rounded-xl border border-transparent px-3 py-1.5 text-start transition-colors duration-200",
+                  !active && "hover:bg-white/[0.03]",
                 )}
               >
                 <span
@@ -134,7 +167,11 @@ export default function App() {
             );
           })}
         </nav>
-        <div className="mt-6 rounded-xl border border-line bg-surface/60 p-3 text-[11px] leading-relaxed text-dim">
+        <div className="mt-2 flex items-center justify-between gap-2 border-t border-line pt-2.5">
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-dim">{t("Language")}</span>
+          <LangToggle />
+        </div>
+        <div className="mt-3 rounded-xl border border-line bg-surface/60 p-3 text-[11px] leading-relaxed text-dim">
           {t("Every simulation runs live in your browser. Simplifications are called out where they occur — the structure is faithful, the numbers are textbook-typical.")}
         </div>
       </aside>
@@ -142,17 +179,18 @@ export default function App() {
       {/* top bar (mobile / tablet) */}
       <div className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between px-4 py-3">
-          <button onClick={() => go("overview")} aria-label={ts("ArchLab home")}><Logo /></button>
+          <button onClick={() => go("overview")} className="group text-start" aria-label={ts("ArchLab home")}><Logo /></button>
           <LangToggle />
         </div>
-        <nav className="flex gap-1.5 overflow-x-auto px-3 pb-3" aria-label={ts("Modules")}>
+        <nav ref={topNav} className="flex gap-1.5 overflow-x-auto px-3 pb-3" aria-label={ts("Modules")}>
           {MODULES.map((m) => {
             const active = m.id === page;
             return (
               <button
                 key={m.id}
                 onClick={() => go(m.id)}
-                className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors", active ? "text-bg" : "border-line text-mute hover:text-ink")}
+                aria-current={active ? "page" : undefined}
+                className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors duration-200", active ? "text-bg" : "border-line text-mute hover:text-ink")}
                 style={active ? { background: m.hex, borderColor: m.hex } : undefined}
               >
                 {m.num !== "00" && <span className="me-1 font-mono opacity-70">{m.num}</span>}
@@ -163,7 +201,7 @@ export default function App() {
         </nav>
       </div>
 
-      <main className="mx-auto max-w-[1120px] px-4 py-8 sm:px-8 sm:py-12">
+      <main className={cn("mx-auto px-4 py-6 sm:px-8 sm:py-10", page === "sim" ? "max-w-none" : "max-w-[1120px]")}>
         <div key={page} className="rise-in">
           {page === "overview" && <Overview go={go} />}
           {page === "logic" && <Logic />}
@@ -171,27 +209,27 @@ export default function App() {
           {page === "cpu" && <CpuModule />}
           {page === "memory" && <Memory />}
           {page === "pipeline" && <PipelineModule />}
+          {page === "io" && <Io />}
           {page === "videos" && <Videos />}
+          {page === "sim" && <Sim />}
         </div>
 
         {/* prev / next */}
-        <div className="mt-8 grid gap-3 border-t border-line pt-8 sm:grid-cols-2">
+        <div className="mt-10 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
           {prev ? (
             <button onClick={() => go(prev.id)} className="group rounded-xl border border-line bg-surface/60 p-4 text-start transition hover:border-dim">
-              <div className="text-[11px] uppercase tracking-widest text-dim">{t("← Previous")}</div>
+              <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-dim"><ArrowCue back className="text-[13px]" />{t("Previous")}</div>
               <div className={cn("mt-1 font-semibold", prev.text)}>{prev.num !== "00" ? `${prev.num} · ` : ""}{t(prev.title)}</div>
             </button>
-          ) : (
-            <span />
-          )}
+          ) : null}
           {next && (
-            <button onClick={() => go(next.id)} className="group rounded-xl border border-line bg-surface/60 p-4 text-end transition hover:border-dim">
-              <div className="text-[11px] uppercase tracking-widest text-dim">{t("Next →")}</div>
+            <button onClick={() => go(next.id)} className="group rounded-xl border border-line bg-surface/60 p-4 text-end transition hover:border-dim sm:col-start-2">
+              <div className="flex items-center justify-end gap-1.5 text-[11px] uppercase tracking-widest text-dim">{t("Next")}<ArrowCue className="text-[13px]" /></div>
               <div className={cn("mt-1 font-semibold", next.text)}>{next.num} · {t(next.title)}</div>
             </button>
           )}
         </div>
-        <footer className="mt-10 pb-4 text-center text-xs text-dim">
+        <footer className="mt-6 text-center text-xs text-dim">
           {t("ArchLab · an interactive tour of computer architecture · built with React, SVG and Tailwind")}
         </footer>
       </main>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { GateShape } from "../components/gates";
-import { Button, Panel, Slider, Tag } from "../components/ui";
+import { ArrowCue, Button, Panel, Slider, Tag } from "../components/ui";
 import { MODULES, STAGES, STAGE_INFO, getModule, type ModuleId } from "../lib/theme";
 import { useLang } from "../lib/i18n";
 import { cn } from "../utils/cn";
@@ -206,7 +206,7 @@ function Journey({ go }: { go: Go }) {
   const m = getModule(cur.mod);
   return (
     <Panel title={t("Follow one instruction: LOAD R1, [R3 + 4]")}>
-      <div className="grid gap-5 md:grid-cols-[260px_minmax(0,1fr)]">
+      <div className="grid items-start grid-cols-1 gap-5 md:grid-cols-[260px_minmax(0,1fr)]">
         <ol className="space-y-1.5">
           {JOURNEY.map((j, k) => {
             const mm = getModule(j.mod);
@@ -316,7 +316,7 @@ export default function Overview({ go }: { go: Go }) {
   return (
     <div>
       {/* hero */}
-      <header className="rise-in mb-12 grid items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <header className="rise-in mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
           <Tag color="#98a4cb">{t("AN EXPLORABLE EXPLANATION")}</Tag>
           <h1 className="mt-4 text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
@@ -336,7 +336,7 @@ export default function Overview({ go }: { go: Go }) {
       </header>
 
       {/* map */}
-      <section id="map" className="mb-14 scroll-mt-24">
+      <section id="map" className="mb-12 scroll-mt-24">
         <h2 className="mb-2 text-2xl font-semibold tracking-tight text-ink">{t("The big picture")}</h2>
         <p className="mb-5 max-w-3xl text-[15px] leading-relaxed text-mute">
           {t("A processor runs a program by repeatedly doing one tiny thing: fetch an instruction, do it. Everything else exists to make that loop")} <em>{t("possible")}</em>{t(",")} <em>{t("correct")}</em>{t(" and ")}<em>{t("fast")}</em>{t(". Hover a region to see which module covers it; click to dive in.")}
@@ -346,9 +346,9 @@ export default function Overview({ go }: { go: Go }) {
         </Panel>
       </section>
 
-      {/* four questions */}
-      <section className="mb-14">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight text-ink">{t("Five questions, five modules")}</h2>
+      {/* one card per module */}
+      <section className="mb-12">
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight text-ink">{t("Seven questions, seven modules")}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {cards
             .filter((m) => m.id !== "videos")
@@ -358,7 +358,7 @@ export default function Overview({ go }: { go: Go }) {
               onClick={() => go(m.id)}
               className={cn("group relative overflow-hidden rounded-2xl border bg-surface/70 p-5 text-start transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface", m.borderSoft, "hover:border-white/30")}
             >
-              <div className="absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40" style={{ background: m.hex }} />
+              <div className="absolute -end-6 -top-6 h-28 w-28 rounded-full opacity-20 blur-2xl transition-opacity group-hover:opacity-40" style={{ background: m.hex }} />
               <div className="relative">
                 <div className="mb-3 flex items-center gap-3">
                   <span className={cn("rounded-md border px-2 py-0.5 font-mono text-xs font-bold", m.text, m.border, m.bgSoft)}>{m.num}</span>
@@ -367,7 +367,7 @@ export default function Overview({ go }: { go: Go }) {
                 <h3 className="text-xl font-semibold text-ink">{t(m.question)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-mute">{t(WHY[m.id])}</p>
                 <div className={cn("mt-4 text-sm font-semibold", m.text)}>
-                  {t("Explore")} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+                  <span className="inline-flex items-center gap-1">{t("Explore")} <ArrowCue /></span>
                 </div>
               </div>
             </button>
@@ -382,18 +382,18 @@ export default function Overview({ go }: { go: Go }) {
           </span>
           <span>
             <span className="block text-sm font-semibold text-ink">
-              {t("Prefer to watch? The Motion Reels (06) animate the processor's history, the five modules above, and the Antikythera mechanism.")}
+              {t("Prefer to watch? The Motion Reels (07) animate the processor's history, the five modules above, and the Antikythera mechanism.")}
             </span>
             <span className="mt-0.5 block text-xs text-dim">{t("Live canvas reels, drawn by code in this repo · ")}<span className="text-vid">{t("Watch →")}</span></span>
           </span>
         </button>
       </section>
 
-      <section className="mb-14">
+      <section className="mb-12">
         <Journey go={go} />
       </section>
 
-      <section className="mb-6">
+      <section className="">
         <IronLaw go={go} />
       </section>
     </div>
@@ -406,4 +406,6 @@ const WHY: Record<string, string> = {
   cpu: "A datapath moves data, a control unit decides what it does each cycle. The fetch–decode–execute loop turns a list of numbers in memory into behaviour — you'll write and single-step a program yourself.",
   memory: "Compute is cheap, waiting for data is not. A hierarchy of caches exploits locality to make a huge slow memory behave like a fast one — until your access pattern breaks the bet.",
   pipeline: "Instead of finishing one instruction before starting the next, overlap them like an assembly line. Throughput soars — until dependencies and branches introduce stalls, forwarding, and flushes.",
+  io: "Devices are slow and unpredictable. Flags, handshakes, interrupts and DMA let the CPU exchange data with them without wasting its time waiting.",
+  sim: "Everything above, on a workbench: wire gates, flip-flops and buses yourself, watch the signals propagate, and grow it into a toy CPU that runs assembly.",
 };

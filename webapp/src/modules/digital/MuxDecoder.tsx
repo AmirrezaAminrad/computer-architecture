@@ -3,6 +3,7 @@ import { Panel, Segmented } from "../../components/ui";
 import { Lamp, SvgSwitch, Wire } from "../../components/gates";
 import { SIGNAL } from "../../lib/theme";
 import { useLang } from "../../lib/i18n";
+import { Demux, Encoder, PriorityEncoder } from "./Encoders";
 
 /* ── small local shapes ─────────────────────────────────── */
 
@@ -52,7 +53,7 @@ function MuxGates() {
   const f = d[sel];
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+    <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
       <Panel title={t("4-to-1 multiplexer — gates")} bodyClassName="overflow-x-auto">
         <div dir="ltr">
           <svg width={800} height={430} viewBox="0 0 800 430" className="max-w-full">
@@ -166,7 +167,7 @@ function MuxGates() {
       </Panel>
 
       <Panel title={t("RTL — Verilog")} className="lg:col-span-2">
-        <div className="grid gap-5 md:grid-cols-2" dir="ltr">
+        <div className="grid items-start grid-cols-1 gap-5 md:grid-cols-2" dir="ltr">
           {[
             { name: t("Behavioral (what you write)"), code: MUX_RTL_BEHAV },
             { name: t("Structural (matches the gate diagram)"), code: MUX_RTL_STRUCT },
@@ -224,7 +225,7 @@ function MuxImplements() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-[auto_1fr]">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-[auto_1fr]">
         <Panel title={t("8×1 MUX as a function of A")} bodyClassName="overflow-x-auto">
           <div dir="ltr">
             <svg width={560} height={345} viewBox="0 0 560 345" className="max-w-full">
@@ -364,7 +365,7 @@ function Decoders() {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={t("3×8 decoder with enable")} bodyClassName="overflow-x-auto">
           <div dir="ltr">
             <svg width={480} height={350} viewBox="0 0 480 350" className="max-w-full">
@@ -427,7 +428,7 @@ function Decoders() {
         </Panel>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid items-start grid-cols-1 gap-5 lg:grid-cols-2">
         <Panel title={t("Scaling up: 32×1 MUX from 8×1 MUXes")}>
           <div dir="ltr">
             <svg width={470} height={318} className="max-w-full" viewBox="0 0 470 318">
@@ -492,7 +493,7 @@ function Decoders() {
 
 export function MuxDecoder() {
   const { t } = useLang();
-  const [tab, setTab] = useState<"mux" | "impl" | "dec">("mux");
+  const [tab, setTab] = useState<"mux" | "impl" | "dec" | "enc" | "prio" | "demux">("mux");
   return (
     <div className="space-y-5">
       <Segmented
@@ -503,11 +504,17 @@ export function MuxDecoder() {
           { value: "mux", label: t("4×1 MUX — the data switch") },
           { value: "impl", label: t("8×1 MUX implements F(A,B,C,D)") },
           { value: "dec", label: t("Decoders & scaling") },
+          { value: "enc", label: t("Encoder") },
+          { value: "prio", label: t("Priority encoder") },
+          { value: "demux", label: t("Demultiplexer") },
         ]}
       />
       {tab === "mux" && <MuxGates />}
       {tab === "impl" && <MuxImplements />}
       {tab === "dec" && <Decoders />}
+      {tab === "enc" && <Encoder />}
+      {tab === "prio" && <PriorityEncoder />}
+      {tab === "demux" && <Demux />}
     </div>
   );
 }

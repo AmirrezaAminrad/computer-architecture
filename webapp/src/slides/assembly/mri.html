@@ -1,0 +1,61 @@
+<section id="mri" data-transition="push" style="background:#F2EDE2;color:#171A1F;font-family:'Vazirmatn', Tahoma, sans-serif;text-align:right;padding:128px 128px 160px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;line-height:1.6;color:#9A5500">&#8235;فصل ۱ · ماشین و دستورات</p>
+<h2 style="font-size:60px;font-weight:800;line-height:1.3">&#8235;هفت دستور Memory-reference</h2>
+<div style="display:flex;flex-direction:column;padding:24px 0 0">
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:2px solid #171A1F">
+<p style="width:180px;font-size:24px;font-weight:700;line-height:1.6;color:#4D535B">&#8235;دستور</p>
+<p style="width:180px;font-size:24px;font-weight:700;line-height:1.6;text-align:center;color:#4D535B">Direct</p>
+<p style="width:180px;font-size:24px;font-weight:700;line-height:1.6;text-align:center;color:#4D535B">Indirect</p>
+<p style="flex:1;font-size:24px;font-weight:700;line-height:1.6;color:#4D535B">&#8235;عملکرد</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4">AND</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">0xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">8xxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;AND منطقی کلمه‌ی حافظه با AC</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4">ADD</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">1xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">9xxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;جمع کلمه‌ی حافظه با AC؛ نقلی به E می‌رود</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4">LDA</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">2xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">Axxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;بارگذاری کلمه‌ی حافظه در AC</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4">STA</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">3xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">Bxxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;ذخیره‌ی AC در حافظه</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4">BUN</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">4xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">Cxxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;پرش بدون شرط</p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0;border-bottom:1px solid #D9D2C2">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4;color:#9A5500">BSA</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">5xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">Dxxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;ذخیره‌ی آدرس بازگشت و پرش · <b><span style="color:#9A5500">پایه‌ی Subroutine</span></b></p>
+</div>
+<div style="display:flex;flex-direction:row-reverse;align-items:center;gap:24px;padding:10px 0">
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:34px;font-weight:700;line-height:1.4;color:#9A5500">ISZ</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center">6xxx</p>
+<p style="width:180px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:30px;line-height:1.4;text-align:center;color:#4D535B">Exxx</p>
+<p style="flex:1;font-size:28px;line-height:1.6">&#8235;یکی زیاد کن و اگر صفر شد دستور بعد را رد کن · <b><span style="color:#9A5500">پایه‌ی Loop</span></b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.4;text-align:left;color:#4D535B">&#8235;ماشین و دستورات · ۰۷</p>
+<aside>&#8235;زمان: حدود ۱.۵ دقیقه.
+&#8235;این هفت دستور یک عملوند را از حافظه می‌خوانند یا در آن می‌نویسند.
+&#8235;به ستون‌های Hex دقت کنید: در حالت Direct رقم اول همان Opcode است؛ مثلاً ADD می‌شود 1xxx. در حالت Indirect بیت ۱۵ یک می‌شود، یعنی ۸ به رقم اول اضافه می‌شود؛ پس ADD غیرمستقیم می‌شود 9xxx.
+&#8235;چهار دستور اول ساده‌اند و BUN یک پرش بدون شرط است.
+&#8235;دو دستور آخر را به خاطر بسپارید چون زیاد می‌بینیمشان: BSA آدرس بازگشت را در حافظه ذخیره می‌کند و می‌پرد؛ پایه‌ی Subroutine است. ISZ یک خانه را یکی زیاد می‌کند و اگر صفر شد دستور بعدی را رد می‌کند؛ پایه‌ی Loop است.
+&#8235;سؤال از کلاس: کد Hex دستور LDA با آدرس 123 به صورت Indirect چیست؟ (مکث) جواب: A123. Opcode دو، به‌علاوه‌ی هشت برای I، می‌شود A.</aside>
+</section>

@@ -2,6 +2,10 @@ import type { ReactNode } from "react";
 import { FA_LOGIC } from "./fa-logic";
 import { FA_MEMORY } from "./fa-memory";
 import { FA_MISC } from "./fa-misc";
+import { FA_EXT_LOGIC } from "./fa-ext-logic";
+import { FA_EXT_CPU } from "./fa-ext-cpu";
+import { FA_IO } from "./fa-io";
+import { FA_SIM } from "./fa-sim";
 
 /**
  * Farsi dictionary — keyed by the exact English string used in the components.
@@ -15,8 +19,8 @@ const FA_CORE: Record<string, ReactNode> = {
   "Computer Architecture": "معماری کامپیوتر",
   "Modules": "ماژول‌ها",
   "ArchLab home": "خانهٔ ArchLab",
-  "← Previous": "قبلی →",
-  "Next →": "بعدی ←",
+  "Previous": "قبلی",
+  "Next": "بعدی",
   "ArchLab — Interactive Computer Architecture": "ArchLab — معماری کامپیوتر، به‌صورت تعاملی",
   "Every simulation runs live in your browser. Simplifications are called out where they occur — the structure is faithful, the numbers are textbook-typical.":
     "هر شبیه‌سازی مستقیماً در مرورگر شما اجرا می‌شود. هرجا ساده‌سازی شده، همین‌جا اعلام شده است — ساختار به کتاب وفادار است و مقادیر در حد اعداد معمول کتاب درسی هستند.",
@@ -64,6 +68,22 @@ const FA_CORE: Record<string, ReactNode> = {
   "Motion Reels": "نماهای متحرک",
   "The story of the machine, animated": "داستان ماشین، متحرک‌سازی‌شده",
   "What does it all look like in motion?": "همهٔ این‌ها در حرکت چه شکلی‌اند؟",
+
+  "Logic Sim Workbench": "کارگاه شبیه‌ساز منطقی",
+  "Logic Sim": "شبیه‌ساز منطقی",
+  "Build and simulate real circuits, up to a toy CPU": "مدارهای واقعی بسازید و شبیه‌سازی کنید، تا یک CPU اسباب‌بازی",
+  "Can I build it myself?": "آیا می‌توانم خودم آن را بسازم؟",
+  "A full circuit workbench: wire gates, flip-flops, buses and custom ICs together, watch the signals run, and build all the way up to a toy CPU that executes assembly.":
+    "یک کارگاه کامل مدار: گیت‌ها، فلیپ‌فلاپ‌ها، باس‌ها و آی‌سی‌های سفارشی را به‌هم وصل کنید، عبور سیگنال‌ها را ببینید و تا یک CPU اسباب‌بازی که اسمبلی اجرا می‌کند پیش بروید.",
+  "Workbench": "کارگاه",
+  "Assembly presentation": "ارائهٔ زبان اسمبلی",
+  "Assembly Language — Basic Computer (Mano, Ch. 6)": "زبان اسمبلی — کامپیوتر پایه (مانو، فصل ۶)",
+  "The lecture deck on programming Mano's Basic Computer: machine language, the two-pass assembler, loops, arithmetic, subroutines and I/O. Use ← → to page, F for fullscreen — then try the CPU templates in the workbench above.":
+    "اسلایدهای ارائهٔ برنامه‌نویسی کامپیوتر پایهٔ مانو: زبان ماشین، اسمبلر دوگذره، حلقه‌ها، حساب، زیرروال‌ها و ورودی/خروجی. با ← → ورق بزنید و با F تمام‌صفحه کنید — سپس قالب‌های CPU را در کارگاه بالا امتحان کنید.",
+  "Slide": "اسلاید",
+  "Previous slide": "اسلاید قبلی",
+  "Next slide": "اسلاید بعدی",
+  "Fullscreen": "تمام‌صفحه",
 
   /* ── Pipeline stage names (STAGE_INFO) ──────────────────── */
   "Fetch": "واکشی",
@@ -473,4 +493,8 @@ export const FA: Record<string, ReactNode> = {
   ...FA_LOGIC,
   ...FA_MEMORY,
   ...FA_MISC,
+  ...FA_EXT_LOGIC,
+  ...FA_EXT_CPU,
+  ...FA_IO,
+  ...FA_SIM,
 };

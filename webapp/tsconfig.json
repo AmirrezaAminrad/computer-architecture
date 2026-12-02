@@ -18,7 +18,15 @@
     /* Path mapping */
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@lds/*": ["../Logic Sim/src/*"],
+      /* the Logic Sim submodule resolves its packages from here (vite: resolve.dedupe), so it needs no install */
+      "react": ["node_modules/@types/react"],
+      "react/*": ["node_modules/@types/react/*"],
+      "zustand": ["node_modules/zustand"],
+      "lucide-react": ["node_modules/lucide-react"],
+      "clsx": ["node_modules/clsx"],
+      "tailwind-merge": ["node_modules/tailwind-merge"]
     },
 
     /* Linting */
